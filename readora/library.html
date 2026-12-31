@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Reading Comprehension Card Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <header class="lib-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="lib-nav" aria-label="Library navigation">
+      <a href="library.html" class="active">Card Library</a>
+      <a href="index.html">Reader App</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="auth.html">Profile</a>
+    </nav>
+    <a href="index.html" class="btn btn-primary btn-sm">Open Reader →</a>
+  </header>
+
+  <main class="container lib-main">
+    <section class="lib-hero">
+      <div>
+        <span class="eyebrow">Reading Comprehension Library</span>
+        <h1>Explore curated passages by topic, category, and level.</h1>
+        <p>
+          Browse organized comprehension cards with clear descriptions, difficulty ratings, and
+          built-in quizzes designed to sharpen your reading skills.
+        </p>
+      </div>
+      <div class="lib-stats">
+        <div class="mini-stat"><strong id="totalCards">0</strong><span>Cards</span></div>
+        <div class="mini-stat"><strong id="totalCategories">0</strong><span>Categories</span></div>
+        <div class="mini-stat"><strong id="totalCompleted">0</strong><span>Completed</span></div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Library filters">
+      <div class="search-wrap">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="libSearch"
+          placeholder="Search topics, categories, titles, or descriptions..."
+          aria-label="Search comprehension cards"
+        />
+      </div>
+
+      <select id="difficultyFilter" class="select-control" aria-label="Filter by difficulty">
+        <option value="All">All Difficulties</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+
+      <div class="view-toggle" role="group" aria-label="Layout view">
+        <button type="button" class="toggle-btn active" id="viewGridBtn">Grid</button>
+        <button type="button" class="toggle-btn" id="viewGroupedBtn">By Category</button>
+      </div>
+    </section>
+
+    <div class="category-chips" id="categoryChips" role="tablist" aria-label="Categories"></div>
+
+    <section id="libraryOutput" class="library-output" aria-live="polite"></section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>
