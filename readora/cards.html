@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Interactive Reading Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="cards.css" />
+</head>
+<body>
+  <header class="cards-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="cards-nav" aria-label="Navigation">
+      <a href="cards.html" class="active">Reading Cards</a>
+      <a href="library.html">Library</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Reader App</a>
+    </nav>
+    <span class="counter-pill" id="cardCounter">Card 1 of 5</span>
+  </header>
+
+  <main class="container cards-main">
+    <div class="progress-bar">
+      <div class="progress-fill" id="deckProgressFill"></div>
+    </div>
+
+    <article class="interactive-card" id="interactiveCard" aria-live="polite">
+      <div class="card-top" id="cardTop">
+        <div>
+          <span class="pill pill-glass" id="cardCategory">Science</span>
+          <span class="pill pill-glass" id="cardDifficulty">Intermediate</span>
+        </div>
+        <button type="button" class="bookmark-btn" id="bookmarkBtn" aria-label="Bookmark this card">☆ Save</button>
+      </div>
+
+      <div class="card-header-content">
+        <span class="card-emoji" id="cardEmoji" aria-hidden="true">🪼</span>
+        <div>
+          <h1 id="cardTitle">Lanterns of the Deep Sea</h1>
+          <p id="cardSubtitle" class="subtitle"></p>
+        </div>
+      </div>
+
+      <div class="card-tabs" role="tablist" aria-label="Card sections">
+        <button type="button" class="tab-btn active" data-tab="passage" role="tab">📖 Passage</button>
+        <button type="button" class="tab-btn" data-tab="concepts" role="tab">💡 Key Concepts</button>
+        <button type="button" class="tab-btn" data-tab="explanations" role="tab">🧠 Explanations</button>
+        <button type="button" class="tab-btn" data-tab="examples" role="tab">🌍 Real-World Examples</button>
+      </div>
+
+      <div class="card-panel" id="cardPanel"></div>
+
+      <div class="card-footer">
+        <button type="button" class="btn btn-ghost" id="prevCardBtn">← Previous Card</button>
+        <a href="index.html" class="btn btn-primary">Take Quiz in Reader →</a>
+        <button type="button" class="btn btn-ghost" id="nextCardBtn">Next Card →</button>
+      </div>
+    </article>
+
+    <div class="dots-row" id="dotsRow" aria-label="Jump to card"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="cards.js"></script>
+</body>
+</html>
