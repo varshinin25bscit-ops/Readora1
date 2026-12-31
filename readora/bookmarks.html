@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Bookmarked Reading Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <header class="lib-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="lib-nav" aria-label="Bookmarks navigation">
+      <a href="bookmarks.html" class="active">Bookmarks</a>
+      <a href="cards.html">Cards</a>
+      <a href="library.html">Library</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+    <button type="button" class="btn btn-primary btn-sm" id="clearAllBtn">Clear All</button>
+  </header>
+
+  <main class="container lib-main">
+    <section class="lib-hero">
+      <div>
+        <span class="eyebrow">Your Saved Collection</span>
+        <h1>Bookmarked Reading Cards</h1>
+        <p>
+          Revisit your favorite passages, concepts, and vocabulary anytime. Save new cards from the
+          Interactive Cards deck or toggle bookmarks directly below.
+        </p>
+      </div>
+      <div class="lib-stats">
+        <div class="mini-stat"><strong id="bmCount">0</strong><span>Saved</span></div>
+        <div class="mini-stat"><strong id="bmTotal">0</strong><span>Available</span></div>
+      </div>
+    </section>
+
+    <section id="bookmarksGrid" class="cards-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="bookmarks.js"></script>
+</body>
+</html>
