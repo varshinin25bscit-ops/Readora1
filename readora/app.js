@@ -256,19 +256,80 @@ function stopTimer() {
   }
 }
 
+function enrichVocabEntry(raw) {
+  const key = (raw.word || "").toLowerCase();
+  const base =
+    (typeof VOCAB_CATALOG !== "undefined" &&
+      VOCAB_CATALOG.find((item) => item.word.toLowerCase() === key)) ||
+    {};
+  const examples =
+    Array.isArray(raw.examples) && raw.examples.length
+      ? raw.examples
+      : Array.isArray(base.examples) && base.examples.length
+      ? base.examples
+      : raw.ex
+      ? [raw.ex]
+      : base.ex
+      ? [base.ex]
+      : [];
+  return {
+    ...base,
+    ...raw,
+    phonetic: raw.phonetic || base.phonetic || "",
+    pronunciation: raw.pronunciation || base.pronunciation || "",
+    syllables: raw.syllables || base.syllables || "",
+    synonyms: Array.isArray(raw.synonyms) && raw.synonyms.length ? raw.synonyms : base.synonyms || [],
+    antonyms: Array.isArray(raw.antonyms) && raw.antonyms.length ? raw.antonyms : base.antonyms || [],
+    examples,
+    ex: raw.ex || base.ex || examples[0] || ""
+  };
+}
+
+function speakVocabWord(word) {
+  if (!("speechSynthesis" in window)) {
+    showToast(`See syllable guide for "${word}"`);
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = "en-US";
+  window.speechSynthesis.speak(u);
+}
+
 /* Popover */
 function openPopover(wordKey, anchorEl) {
-  const entry = currentStory?.vocab?.[wordKey];
-  if (!entry) return;
-  activePopoverWord = { word: wordKey, ...entry };
+  const vocabMap = currentStory?.vocab || {};
+  const matchedKey =
+    Object.keys(vocabMap).find((k) => k.toLowerCase() === wordKey.toLowerCase()) || wordKey;
+  const rawEntry = vocabMap[matchedKey];
+  if (!rawEntry) return;
+  const entry = enrichVocabEntry({
+    word: matchedKey,
+    category: currentStory.category,
+    difficulty: currentStory.difficulty,
+    ...rawEntry
+  });
+  activePopoverWord = entry;
 
   const pop = document.getElementById("vocabPopover");
-  document.getElementById("popoverWord").textContent = wordKey;
+  document.getElementById("popoverWord").textContent = matchedKey;
   document.getElementById("popoverPos").textContent = entry.pos;
+  const pronounceEl = document.getElementById("popoverPronounce");
+  pronounceEl.textContent = [entry.phonetic, entry.pronunciation].filter(Boolean).join(" • ");
+  pronounceEl.classList.toggle("hidden", !pronounceEl.textContent);
+
   document.getElementById("popoverDef").textContent = entry.def;
+
+  const relParts = [];
+  if (entry.synonyms?.length) relParts.push(`<strong>Synonyms:</strong> ${entry.synonyms.slice(0, 3).join(", ")}`);
+  if (entry.antonyms?.length) relParts.push(`<strong>Antonyms:</strong> ${entry.antonyms.slice(0, 3).join(", ")}`);
+  const relEl = document.getElementById("popoverRelations");
+  relEl.innerHTML = relParts.join("<br />");
+  relEl.classList.toggle("hidden", !relParts.length);
+
   document.getElementById("popoverEx").textContent = `"${entry.ex}"`;
 
-  const alreadySaved = state.vocab.some((v) => v.word.toLowerCase() === wordKey.toLowerCase());
+  const alreadySaved = state.vocab.some((v) => v.word.toLowerCase() === matchedKey.toLowerCase());
   const saveBtn = document.getElementById("saveWordBtn");
   saveBtn.textContent = alreadySaved ? "✓ Saved in Vocabulary" : "+ Save to Vocabulary";
   saveBtn.disabled = alreadySaved;
@@ -416,7 +477,11 @@ function renderVocabulary() {
   }
 
   if (flashcardIndex >= state.vocab.length) flashcardIndex = 0;
-  const item = state.vocab[flashcardIndex];
+  const rawItem = state.vocab[flashcardIndex];
+  const item = enrichVocabEntry(rawItem);
+  const syns = (item.synonyms || []).map((s) => `<span class="syn-tag">${s}</span>`).join("");
+  const ants = (item.antonyms || []).map((a) => `<span class="ant-tag">${a}</span>`).join("");
+  const examples = (item.examples && item.examples.length ? item.examples : [item.ex]).filter(Boolean);
 
   flashPanel.innerHTML = `
     <div class="flashcard" id="activeFlashcard" role="button" tabindex="0" aria-label="Flip flashcard">
@@ -424,12 +489,24 @@ function renderVocabulary() {
         <div class="flashcard-face flashcard-front">
           <span class="pill">${item.pos}</span>
           <div class="flashcard-word">${item.word}</div>
-          <span class="flashcard-hint">Tap card to reveal definition</span>
+          ${
+            item.phonetic || item.pronunciation
+              ? `<p style="font-size:0.86rem;color:var(--text-muted);">${[item.phonetic, item.pronunciation]
+                  .filter(Boolean)
+                  .join(" • ")}</p>`
+              : ""
+          }
+          <button type="button" class="icon-btn" id="fcSpeakWordBtn" style="margin-top:0.55rem;" aria-label="Listen to pronunciation">🔊 Listen</button>
+          <span class="flashcard-hint">Tap card to reveal definition, synonyms, antonyms &amp; examples</span>
         </div>
         <div class="flashcard-face flashcard-back">
-          <span class="pill ${item.mastered ? "pill-done" : ""}">${item.mastered ? "Mastered" : "Learning"}</span>
-          <p style="font-size:1.05rem;line-height:1.5;margin-top:0.8rem;">${item.def}</p>
-          <p style="font-size:0.86rem;color:var(--text-muted);font-style:italic;margin-top:0.7rem;">"${item.ex}"</p>
+          <span class="pill ${rawItem.mastered ? "pill-done" : ""}">${rawItem.mastered ? "Mastered" : "Learning"}</span>
+          <p style="font-size:1.02rem;line-height:1.5;margin-top:0.75rem;">${item.def}</p>
+          ${syns ? `<div class="vocab-relations" style="margin-top:0.6rem;"><strong>Synonyms:</strong> ${syns}</div>` : ""}
+          ${ants ? `<div class="vocab-relations" style="margin-top:0.4rem;"><strong>Antonyms:</strong> ${ants}</div>` : ""}
+          <div style="margin-top:0.65rem;font-size:0.84rem;color:var(--text-muted);font-style:italic;">
+            ${examples.map((e) => `<p style="margin-bottom:0.25rem;">"${e}"</p>`).join("")}
+          </div>
         </div>
       </div>
     </div>
@@ -437,12 +514,16 @@ function renderVocabulary() {
       <button class="btn btn-ghost btn-sm" id="fcPrevBtn">← Prev</button>
       <span style="font-size:0.85rem;font-weight:600;color:var(--text-muted);">${flashcardIndex + 1} / ${state.vocab.length}</span>
       <button class="btn btn-ghost btn-sm" id="fcNextBtn">Next →</button>
-      <button class="btn btn-primary btn-sm" id="fcMasterBtn">${item.mastered ? "Mark Reviewing" : "✓ Mark Mastered"}</button>
+      <button class="btn btn-primary btn-sm" id="fcMasterBtn">${rawItem.mastered ? "Mark Reviewing" : "✓ Mark Mastered"}</button>
     </div>
   `;
 
   const card = document.getElementById("activeFlashcard");
   card.addEventListener("click", () => card.classList.toggle("flipped"));
+  document.getElementById("fcSpeakWordBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    speakVocabWord(item.word);
+  });
   document.getElementById("fcPrevBtn").addEventListener("click", () => {
     flashcardIndex = (flashcardIndex - 1 + state.vocab.length) % state.vocab.length;
     renderVocabulary();
@@ -452,25 +533,44 @@ function renderVocabulary() {
     renderVocabulary();
   });
   document.getElementById("fcMasterBtn").addEventListener("click", () => {
-    item.mastered = !item.mastered;
+    rawItem.mastered = !rawItem.mastered;
     saveState();
     renderVocabulary();
   });
 
   listPanel.innerHTML = state.vocab
-    .map(
-      (v, i) => `
+    .map((raw, i) => {
+      const v = enrichVocabEntry(raw);
+      const pronounce = [v.phonetic, v.pronunciation].filter(Boolean).join(" • ");
+      const sTags = (v.synonyms || []).slice(0, 3).map((s) => `<span class="syn-tag">${s}</span>`).join("");
+      const aTags = (v.antonyms || []).slice(0, 2).map((a) => `<span class="ant-tag">${a}</span>`).join("");
+      const exItems = (v.examples && v.examples.length ? v.examples : [v.ex]).filter(Boolean);
+      return `
       <div class="vocab-item-card">
         <div class="vocab-item-top">
           <span class="vocab-item-word">${v.word}</span>
-          <span class="pill ${v.mastered ? "pill-done" : "pill-outline"}">${v.mastered ? "Mastered" : v.pos}</span>
+          <span class="pill ${raw.mastered ? "pill-done" : "pill-outline"}">${raw.mastered ? "Mastered" : v.pos}</span>
         </div>
+        ${
+          pronounce
+            ? `<div class="vocab-pronounce-row">
+                <span>${pronounce}</span>
+                <button type="button" class="icon-btn" data-speak-list="${v.word}" aria-label="Listen to ${v.word}">🔊</button>
+              </div>`
+            : ""
+        }
         <p class="vocab-item-def">${v.def}</p>
-        <p class="vocab-item-ex">"${v.ex}"</p>
+        ${sTags ? `<div class="vocab-relations"><span>Synonyms:</span> ${sTags}</div>` : ""}
+        ${aTags ? `<div class="vocab-relations"><span>Antonyms:</span> ${aTags}</div>` : ""}
+        ${exItems.map((ex) => `<p class="vocab-item-ex">"${ex}"</p>`).join("")}
         <button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:0.3rem;" data-remove-vocab="${i}">Remove</button>
-      </div>`
-    )
+      </div>`;
+    })
     .join("");
+
+  listPanel.querySelectorAll("[data-speak-list]").forEach((btn) => {
+    btn.addEventListener("click", () => speakVocabWord(btn.dataset.speakList));
+  });
 
   listPanel.querySelectorAll("[data-remove-vocab]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -576,6 +676,9 @@ function bindEvents() {
   });
 
   document.getElementById("closePopoverBtn").addEventListener("click", closePopover);
+  document.getElementById("popoverSpeakBtn").addEventListener("click", () => {
+    if (activePopoverWord?.word) speakVocabWord(activePopoverWord.word);
+  });
   document.getElementById("saveWordBtn").addEventListener("click", () => {
     if (!activePopoverWord) return;
     if (!state.vocab.some((v) => v.word.toLowerCase() === activePopoverWord.word.toLowerCase())) {

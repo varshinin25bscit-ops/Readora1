@@ -13,18 +13,45 @@ const STORIES = [
     vocab: {
       bioluminescence: {
         pos: "noun",
+        phonetic: "/ˌbaɪ.oʊˌluː.mɪˈnes.əns/",
+        pronunciation: "BY-oh-loo-mih-NES-uhns",
+        syllables: "6 syllables · stress on 5th (\"NES\")",
         def: "The production and emission of light by a living organism.",
-        ex: "Divers watched the eerie bioluminescence glow along the waves."
+        synonyms: ["living light", "chemiluminescence", "radiance", "glow"],
+        antonyms: ["darkness", "opacity", "blackout"],
+        ex: "Divers watched the eerie bioluminescence glow along the waves.",
+        examples: [
+          "Divers watched the eerie bioluminescence glow along the midnight waves.",
+          "Deep-sea jellyfish rely on bioluminescence to communicate and confuse predators."
+        ]
       },
       elusive: {
         pos: "adjective",
+        phonetic: "/ɪˈluː.sɪv/",
+        pronunciation: "ih-LOO-siv",
+        syllables: "3 syllables · stress on 2nd (\"LOO\")",
         def: "Difficult to find, catch, or achieve.",
-        ex: "The elusive anglerfish rarely swims near the ocean surface."
+        synonyms: ["evasive", "hard to find", "shy", "fleeting"],
+        antonyms: ["accessible", "obvious", "common", "conspicuous"],
+        ex: "The elusive anglerfish rarely swims near the ocean surface.",
+        examples: [
+          "The elusive anglerfish rarely swims near the sunlit ocean surface.",
+          "A clear, distraction-free routine can feel elusive during busy weeks."
+        ]
       },
       camouflage: {
         pos: "noun",
+        phonetic: "/ˈkæm.ə.flɑːʒ/",
+        pronunciation: "KAM-uh-flahzh",
+        syllables: "3 syllables · stress on 1st (\"KAM\")",
         def: "The disguising of an organism by blending in with its surroundings.",
-        ex: "Counter-illumination acts as camouflage against predators below."
+        synonyms: ["disguise", "concealment", "masking", "blending"],
+        antonyms: ["exposure", "visibility", "disclosure"],
+        ex: "Counter-illumination acts as camouflage against predators below.",
+        examples: [
+          "Counter-illumination acts as natural camouflage against predators looking upward.",
+          "Arctic foxes grow white winter coats for effective snow camouflage."
+        ]
       }
     },
     paragraphs: [
@@ -98,18 +125,45 @@ const STORIES = [
     vocab: {
       ambition: {
         pos: "noun",
+        phonetic: "/æmˈbɪʃ.ən/",
+        pronunciation: "am-BISH-uhn",
+        syllables: "3 syllables · stress on 2nd (\"BISH\")",
         def: "A strong desire to do or achieve something remarkable.",
-        ex: "Building a universal library was an extraordinary ambition."
+        synonyms: ["aspiration", "drive", "goal", "determination"],
+        antonyms: ["apathy", "indifference", "laziness"],
+        ex: "Building a universal library was an extraordinary ambition.",
+        examples: [
+          "Building a universal library in Alexandria was an extraordinary ambition.",
+          "Her ambition to read thirty books this year kept her motivated every evening."
+        ]
       },
       scholars: {
         pos: "noun",
+        phonetic: "/ˈskɒl.ərz/",
+        pronunciation: "SKOL-erz",
+        syllables: "2 syllables · stress on 1st (\"SKOL\")",
         def: "People who study a subject deeply and have extensive knowledge.",
-        ex: "Scholars traveled from distant kingdoms to read the scrolls."
+        synonyms: ["researchers", "academics", "savants", "intellectuals"],
+        antonyms: ["novices", "beginners", "amateurs"],
+        ex: "Scholars traveled from distant kingdoms to read the scrolls.",
+        examples: [
+          "Scholars traveled from distant kingdoms to debate inside the Great Library.",
+          "Modern scholars still analyze ancient papyrus fragments to reconstruct history."
+        ]
       },
       meticulous: {
         pos: "adjective",
+        phonetic: "/məˈtɪk.jə.ləs/",
+        pronunciation: "muh-TIK-yuh-luhs",
+        syllables: "4 syllables · stress on 2nd (\"TIK\")",
         def: "Showing great attention to detail; very careful and precise.",
-        ex: "Scribes kept meticulous records of every borrowed manuscript."
+        synonyms: ["thorough", "precise", "scrupulous", "exacting"],
+        antonyms: ["careless", "sloppy", "haphazard", "negligent"],
+        ex: "Scribes kept meticulous records of every borrowed manuscript.",
+        examples: [
+          "Scribes kept meticulous records of every borrowed manuscript in Alexandria.",
+          "Her meticulous notes made reviewing for the comprehension quiz effortless."
+        ]
       }
     },
     paragraphs: [
@@ -171,18 +225,45 @@ const STORIES = [
     vocab: {
       consistency: {
         pos: "noun",
+        phonetic: "/kənˈsɪs.tən.si/",
+        pronunciation: "kuhn-SIS-tuhn-see",
+        syllables: "4 syllables · stress on 2nd (\"SIS\")",
         def: "The quality of achieving a steady level of performance over time.",
-        ex: "Consistency in reading ten minutes daily builds strong comprehension."
+        synonyms: ["steadiness", "regularity", "persistence", "reliability"],
+        antonyms: ["inconsistency", "unpredictability", "irregularity"],
+        ex: "Consistency in reading ten minutes daily builds strong comprehension.",
+        examples: [
+          "Consistency in reading ten minutes daily builds lasting comprehension.",
+          "Athletes and learners alike succeed through quiet daily consistency."
+        ]
       },
       friction: {
         pos: "noun",
+        phonetic: "/ˈfrɪk.ʃən/",
+        pronunciation: "FRIK-shuhn",
+        syllables: "2 syllables · stress on 1st (\"FRIK\")",
         def: "Small obstacles or resistance that make a task harder to begin.",
-        ex: "Keeping a book on your pillow reduces the friction of starting to read."
+        synonyms: ["resistance", "obstacle", "hurdle", "drag"],
+        antonyms: ["ease", "smoothness", "harmony", "flow"],
+        ex: "Keeping a book on your pillow reduces the friction of starting to read.",
+        examples: [
+          "Keeping a book on your pillow lowers the mental friction of starting to read.",
+          "Removing digital distractions cuts down friction during deep study."
+        ]
       },
       compound: {
         pos: "verb",
+        phonetic: "/kəmˈpaʊnd/",
+        pronunciation: "kuhm-POWND",
+        syllables: "2 syllables · stress on 2nd (\"POWND\")",
         def: "To combine and increase in effect over time.",
-        ex: "Small daily improvements compound into impressive fluency."
+        synonyms: ["accumulate", "multiply", "escalate", "amplify"],
+        antonyms: ["diminish", "lessen", "shrink", "dissipate"],
+        ex: "Small daily improvements compound into impressive fluency.",
+        examples: [
+          "Small daily reading sessions compound into impressive fluency over a year.",
+          "When you review five words every morning, your vocabulary gains compound rapidly."
+        ]
       }
     },
     paragraphs: [
@@ -243,18 +324,45 @@ const STORIES = [
     vocab: {
       hierarchical: {
         pos: "adjective",
+        phonetic: "/ˌhaɪ.əˈrɑːr.kɪ.kəl/",
+        pronunciation: "hy-uh-RAR-kih-kuhl",
+        syllables: "5 syllables · stress on 3rd (\"RAR\")",
         def: "Arranged in order of rank or progressive layers.",
-        ex: "Visual recognition works in a hierarchical sequence from edges to objects."
+        synonyms: ["layered", "tiered", "ranked", "structured"],
+        antonyms: ["flat", "unstructured", "egalitarian", "random"],
+        ex: "Visual recognition works in a hierarchical sequence from edges to objects.",
+        examples: [
+          "Neural networks use a hierarchical sequence from simple edges to whole objects.",
+          "Outlining an essay follows a hierarchical structure of main ideas and evidence."
+        ]
       },
       calibrate: {
         pos: "verb",
+        phonetic: "/ˈkæl.ɪ.breɪt/",
+        pronunciation: "KAL-ih-brayt",
+        syllables: "3 syllables · stress on 1st (\"KAL\")",
         def: "To adjust carefully to achieve accurate results.",
-        ex: "Training helps the model calibrate its internal weights."
+        synonyms: ["fine-tune", "adjust", "align", "regulate"],
+        antonyms: ["distort", "misalign", "disrupt"],
+        ex: "Training helps the model calibrate its internal weights.",
+        examples: [
+          "During training, the system compares predictions to calibrate its internal weights.",
+          "Practice quizzes help readers calibrate how closely they remember key details."
+        ]
       },
       ambiguity: {
         pos: "noun",
+        phonetic: "/ˌæm.bɪˈɡjuː.ə.ti/",
+        pronunciation: "am-bih-GYOO-ih-tee",
+        syllables: "5 syllables · stress on 3rd (\"GYOO\")",
         def: "The quality of being open to more than one interpretation.",
-        ex: "Blurry lighting introduces ambiguity into image recognition."
+        synonyms: ["vagueness", "uncertainty", "obscurity", "equivocation"],
+        antonyms: ["clarity", "certainty", "precision", "explicitness"],
+        ex: "Blurry lighting introduces ambiguity into image recognition.",
+        examples: [
+          "Blurry lighting and fog introduce ambiguity into computer vision.",
+          "Good technical writing removes ambiguity so every instruction is crystal clear."
+        ]
       }
     },
     paragraphs: [
@@ -316,18 +424,45 @@ const STORIES = [
     vocab: {
       subtext: {
         pos: "noun",
+        phonetic: "/ˈsʌb.tekst/",
+        pronunciation: "SUB-tekst",
+        syllables: "2 syllables · stress on 1st (\"SUB\")",
         def: "An underlying and often unspoken theme or message in a story.",
-        ex: "A polite conversation can carry tense subtext underneath."
+        synonyms: ["undercurrent", "implication", "undertone", "nuance"],
+        antonyms: ["literal meaning", "explicitness", "surface text"],
+        ex: "A polite conversation can carry tense subtext underneath.",
+        examples: [
+          "A polite conversation between rivals often carries tense subtext underneath.",
+          "Great short stories rely on subtext rather than spelling out every feeling."
+        ]
       },
       evocative: {
         pos: "adjective",
+        phonetic: "/ɪˈvɒk.ə.tɪv/",
+        pronunciation: "ih-VOK-uh-tiv",
+        syllables: "4 syllables · stress on 2nd (\"VOK\")",
         def: "Bringing strong images, memories, or feelings to mind.",
-        ex: "One evocative sentence can describe an entire rainy afternoon."
+        synonyms: ["vivid", "expressive", "suggestive", "poignant"],
+        antonyms: ["dull", "uninspiring", "bland", "lifeless"],
+        ex: "One evocative sentence can describe an entire rainy afternoon.",
+        examples: [
+          "One evocative sentence can paint the atmosphere of an entire rainy afternoon.",
+          "The author's evocative imagery made the coastal village feel real."
+        ]
       },
       resonance: {
         pos: "noun",
+        phonetic: "/ˈrez.ə.nəns/",
+        pronunciation: "REZ-uh-nuhns",
+        syllables: "3 syllables · stress on 1st (\"REZ\")",
         def: "The power to evoke enduring emotional meaning.",
-        ex: "The final line gave the short story lasting resonance."
+        synonyms: ["impact", "depth", "reverberation", "significance"],
+        antonyms: ["emptiness", "irrelevance", "insignificance"],
+        ex: "The final line gave the short story lasting resonance.",
+        examples: [
+          "The quiet final line gave the brief story lasting emotional resonance.",
+          "Themes of courage and curiosity retain universal resonance across generations."
+        ]
       }
     },
     paragraphs: [
@@ -364,26 +499,161 @@ const STORIES = [
   }
 ];
 
+const VOCAB_EXTRAS = [
+  {
+    word: "ephemeral",
+    pos: "adjective",
+    category: "Literature",
+    difficulty: "Advanced",
+    phonetic: "/ɪˈfem.ər.əl/",
+    pronunciation: "ih-FEM-er-uhl",
+    syllables: "4 syllables · stress on 2nd (\"FEM\")",
+    def: "Lasting for only a very short time.",
+    synonyms: ["fleeting", "transient", "brief", "temporary"],
+    antonyms: ["permanent", "enduring", "eternal", "lasting"],
+    ex: "Cherry blossoms are famous for their ephemeral spring beauty.",
+    examples: [
+      "Cherry blossoms are celebrated for their ephemeral beauty each spring.",
+      "Viral trends are often ephemeral compared to timeless works of literature."
+    ]
+  },
+  {
+    word: "resilient",
+    pos: "adjective",
+    category: "Psychology",
+    difficulty: "Beginner",
+    phonetic: "/rɪˈzɪl.i.ənt/",
+    pronunciation: "rih-ZIL-yuhnt",
+    syllables: "3 syllables · stress on 2nd (\"ZIL\")",
+    def: "Able to recover quickly from difficulties, setbacks, or change.",
+    synonyms: ["adaptable", "hardy", "buoyant", "tough"],
+    antonyms: ["fragile", "brittle", "vulnerable"],
+    ex: "Resilient learners view mistakes as feedback rather than failure.",
+    examples: [
+      "Resilient learners treat difficult passages as opportunities to sharpen focus.",
+      "Coral reefs are resilient ecosystems when protected from warming waters."
+    ]
+  },
+  {
+    word: "pragmatic",
+    pos: "adjective",
+    category: "History",
+    difficulty: "Intermediate",
+    phonetic: "/præɡˈmæt.ɪk/",
+    pronunciation: "prag-MAT-ik",
+    syllables: "3 syllables · stress on 2nd (\"MAT\")",
+    def: "Dealing with things sensibly and realistically in a practical way.",
+    synonyms: ["practical", "realistic", "sensible", "matter-of-fact"],
+    antonyms: ["idealistic", "impractical", "unrealistic"],
+    ex: "Taking concise margin notes is a pragmatic strategy for exam prep.",
+    examples: [
+      "Taking concise margin notes is a pragmatic way to retain complex arguments.",
+      "Ancient librarians designed pragmatic alphabetical catalogs to locate scrolls fast."
+    ]
+  },
+  {
+    word: "ubiquitous",
+    pos: "adjective",
+    category: "Technology",
+    difficulty: "Advanced",
+    phonetic: "/juːˈbɪk.wɪ.təs/",
+    pronunciation: "yoo-BIK-wih-tuhs",
+    syllables: "4 syllables · stress on 2nd (\"BIK\")",
+    def: "Present, appearing, or found everywhere.",
+    synonyms: ["omnipresent", "pervasive", "universal", "widespread"],
+    antonyms: ["rare", "scarce", "uncommon"],
+    ex: "Smartphones have made digital dictionaries nearly ubiquitous.",
+    examples: [
+      "Smartphones have made instant lookup dictionaries nearly ubiquitous.",
+      "Pattern-recognition models are now ubiquitous across everyday software."
+    ]
+  },
+  {
+    word: "synthesize",
+    pos: "verb",
+    category: "Science",
+    difficulty: "Intermediate",
+    phonetic: "/ˈsɪn.θə.saɪz/",
+    pronunciation: "SIN-thuh-syz",
+    syllables: "3 syllables · stress on 1st (\"SIN\")",
+    def: "To combine separate ideas or elements into a coherent whole.",
+    synonyms: ["integrate", "combine", "blend", "unify"],
+    antonyms: ["separate", "divide", "dissect", "fragment"],
+    ex: "Strong readers synthesize clues from multiple paragraphs to form conclusions.",
+    examples: [
+      "Strong readers synthesize clues across paragraphs to infer an author's purpose.",
+      "Marine organisms synthesize light-emitting compounds inside specialized cells."
+    ]
+  }
+];
+
+const VOCAB_CATALOG = [
+  ...STORIES.flatMap((s) =>
+    Object.entries(s.vocab).map(([word, entry]) => ({
+      word,
+      category: s.category,
+      difficulty: s.difficulty,
+      storyId: s.id,
+      storyTitle: s.title,
+      ...entry
+    }))
+  ),
+  ...VOCAB_EXTRAS
+];
+
 const INITIAL_VOCAB = [
   {
     word: "bioluminescence",
     pos: "noun",
+    category: "Science",
+    difficulty: "Intermediate",
+    phonetic: "/ˌbaɪ.oʊˌluː.mɪˈnes.əns/",
+    pronunciation: "BY-oh-loo-mih-NES-uhns",
+    syllables: "6 syllables · stress on 5th (\"NES\")",
     def: "The production and emission of light by a living organism.",
+    synonyms: ["living light", "chemiluminescence", "radiance", "glow"],
+    antonyms: ["darkness", "opacity", "blackout"],
     ex: "Divers watched the eerie bioluminescence glow along the waves.",
+    examples: [
+      "Divers watched the eerie bioluminescence glow along the midnight waves.",
+      "Deep-sea jellyfish rely on bioluminescence to communicate and confuse predators."
+    ],
     mastered: false
   },
   {
     word: "consistency",
     pos: "noun",
+    category: "Psychology",
+    difficulty: "Beginner",
+    phonetic: "/kənˈsɪs.tən.si/",
+    pronunciation: "kuhn-SIS-tuhn-see",
+    syllables: "4 syllables · stress on 2nd (\"SIS\")",
     def: "The quality of achieving a steady level of performance over time.",
+    synonyms: ["steadiness", "regularity", "persistence", "reliability"],
+    antonyms: ["inconsistency", "unpredictability", "irregularity"],
     ex: "Consistency in reading ten minutes daily builds strong comprehension.",
+    examples: [
+      "Consistency in reading ten minutes daily builds lasting comprehension.",
+      "Athletes and learners alike succeed through quiet daily consistency."
+    ],
     mastered: true
   },
   {
     word: "subtext",
     pos: "noun",
+    category: "Literature",
+    difficulty: "Beginner",
+    phonetic: "/ˈsʌb.tekst/",
+    pronunciation: "SUB-tekst",
+    syllables: "2 syllables · stress on 1st (\"SUB\")",
     def: "An underlying and often unspoken theme or message in a story.",
+    synonyms: ["undercurrent", "implication", "undertone", "nuance"],
+    antonyms: ["literal meaning", "explicitness", "surface text"],
     ex: "A polite conversation can carry tense subtext underneath.",
+    examples: [
+      "A polite conversation between rivals often carries tense subtext underneath.",
+      "Great short stories rely on subtext rather than spelling out every feeling."
+    ],
     mastered: false
   }
 ];

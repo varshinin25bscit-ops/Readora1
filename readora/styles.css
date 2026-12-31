@@ -802,10 +802,26 @@ input {
   font-style: italic;
 }
 
+.popover-pronounce {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  margin-bottom: 0.55rem;
+}
+
 .popover-def {
   font-size: 0.9rem;
   line-height: 1.5;
   margin-bottom: 0.45rem;
+}
+
+.popover-relations {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+  line-height: 1.45;
 }
 
 .popover-ex {
@@ -1006,6 +1022,13 @@ input {
   margin-top: 0.2rem;
 }
 
+.vocab-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .vocab-tabs {
   display: flex;
   background: var(--surface);
@@ -1038,8 +1061,8 @@ input {
 }
 
 .flashcard {
-  width: min(520px, 100%);
-  min-height: 260px;
+  width: min(560px, 100%);
+  min-height: 320px;
   perspective: 1000px;
   cursor: pointer;
 }
@@ -1047,7 +1070,7 @@ input {
 .flashcard-inner {
   position: relative;
   width: 100%;
-  min-height: 260px;
+  min-height: 320px;
   transition: transform 0.5s ease;
   transform-style: preserve-3d;
 }
@@ -1063,7 +1086,7 @@ input {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: 1.75rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1074,6 +1097,10 @@ input {
 
 .flashcard-back {
   transform: rotateY(180deg);
+  overflow-y: auto;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .flashcard-word {
@@ -1099,7 +1126,7 @@ input {
 
 .vocab-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1rem;
 }
 
@@ -1110,24 +1137,60 @@ input {
   padding: 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .vocab-item-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
 }
 
 .vocab-item-word {
   font-family: "Newsreader", Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 600;
+}
+
+.vocab-pronounce-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--surface-alt);
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .vocab-item-def {
   font-size: 0.88rem;
   line-height: 1.5;
+}
+
+.vocab-relations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.syn-tag {
+  background: var(--success-soft);
+  color: var(--success);
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.ant-tag {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
 }
 
 .vocab-item-ex {

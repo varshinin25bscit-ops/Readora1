@@ -88,17 +88,24 @@ function renderDetail(id) {
     .join("");
 
   document.getElementById("detVocab").innerHTML = Object.entries(s.vocab)
-    .map(
-      ([word, v]) => `
+    .map(([word, v]) => {
+      const pronounce = [v.phonetic, v.pronunciation].filter(Boolean).join(" • ");
+      const syns = (v.synonyms || []).join(", ");
+      const ants = (v.antonyms || []).join(", ");
+      const exList = (v.examples && v.examples.length ? v.examples : [v.ex]).filter(Boolean);
+      return `
       <div class="vocab-card">
         <div class="vocab-head">
           <strong>${word}</strong>
           <em>${v.pos}</em>
         </div>
+        ${pronounce ? `<p class="pronounce">${pronounce}</p>` : ""}
         <p>${v.def}</p>
-        <p class="ex">"${v.ex}"</p>
-      </div>`
-    )
+        ${syns ? `<p class="rel"><strong>Synonyms:</strong> ${syns}</p>` : ""}
+        ${ants ? `<p class="rel"><strong>Antonyms:</strong> ${ants}</p>` : ""}
+        ${exList.map((ex) => `<p class="ex">"${ex}"</p>`).join("")}
+      </div>`;
+    })
     .join("");
 }
 

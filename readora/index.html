@@ -220,11 +220,14 @@
         <div class="section-header">
           <div>
             <h2>Vocabulary Deck</h2>
-            <p>Review words you saved while reading using interactive flashcards.</p>
+            <p>Review definitions, pronunciation, synonyms, antonyms, and example sentences.</p>
           </div>
-          <div class="vocab-tabs" role="tablist">
-            <button class="tab-btn active" data-vocab-tab="flashcards">Flashcards</button>
-            <button class="tab-btn" data-vocab-tab="list">Word List</button>
+          <div class="vocab-header-actions">
+            <div class="vocab-tabs" role="tablist">
+              <button class="tab-btn active" data-vocab-tab="flashcards">Flashcards</button>
+              <button class="tab-btn" data-vocab-tab="list">Word List</button>
+            </div>
+            <a href="vocabulary.html" class="btn btn-primary btn-sm" style="text-decoration:none;">Full Vocabulary Studio ↗</a>
           </div>
         </div>
 
@@ -299,9 +302,14 @@
         <strong id="popoverWord">Word</strong>
         <span class="popover-pos" id="popoverPos">noun</span>
       </div>
-      <button class="icon-btn" id="closePopoverBtn" aria-label="Close definition">✕</button>
+      <div style="display:flex;gap:0.35rem;align-items:center;">
+        <button type="button" class="icon-btn" id="popoverSpeakBtn" aria-label="Listen to pronunciation" title="Listen">🔊</button>
+        <button class="icon-btn" id="closePopoverBtn" aria-label="Close definition">✕</button>
+      </div>
     </div>
+    <p class="popover-pronounce" id="popoverPronounce"></p>
     <p class="popover-def" id="popoverDef"></p>
+    <div class="popover-relations" id="popoverRelations"></div>
     <p class="popover-ex" id="popoverEx"></p>
     <button class="btn btn-primary btn-sm full-width" id="saveWordBtn">+ Save to Vocabulary</button>
   </div>

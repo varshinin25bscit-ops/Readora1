@@ -262,6 +262,17 @@ a {
   margin-bottom: 0.35rem;
 }
 
+.vocab-card .pronounce {
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.vocab-card .rel {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .vocab-card .ex {
   font-size: 0.82rem;
   color: var(--text-muted);

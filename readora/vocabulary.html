@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Vocabulary Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vocabulary.css" />
+</head>
+<body>
+  <header class="voc-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="voc-nav" aria-label="Primary navigation">
+      <a href="vocabulary.html" class="active">Vocabulary</a>
+      <a href="library.html">Library</a>
+      <a href="cards.html">Cards</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Reader App</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" data-set-theme="light" title="Light theme">☀️</button>
+        <button type="button" class="theme-btn" data-set-theme="sepia" title="Sepia theme">📜</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" title="Dark theme">🌙</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="openAddWordBtn">+ Add Word</button>
+    </div>
+  </header>
+
+  <main class="container voc-main">
+    <!-- Hero Banner -->
+    <section class="voc-hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Vocabulary Learning Studio</span>
+        <h1>Master words with clarity, sound, and context.</h1>
+        <p>
+          Explore definitions, synonyms, antonyms, phonetic pronunciation guidance with audio
+          playback, and real-world example sentences—then lock them in with flashcards and practice quizzes.
+        </p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-light" id="heroFlashcardsBtn">🗂️ Study Flashcards</button>
+          <button type="button" class="btn btn-outline-light" id="heroPracticeBtn">🎯 Practice Quiz</button>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="kpi-box">
+          <span class="kpi-label">Total Words</span>
+          <strong class="kpi-val" id="statTotalWords">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">My Deck</span>
+          <strong class="kpi-val" id="statSavedWords">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Mastered</span>
+          <strong class="kpi-val" id="statMasteredWords">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Mastery</span>
+          <strong class="kpi-val" id="statMasteryPct">0%</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode Switcher & Search -->
+    <section class="controls-panel" aria-label="Vocabulary controls">
+      <div class="mode-tabs" role="tablist" aria-label="Study mode">
+        <button type="button" class="mode-btn active" data-mode="explorer" role="tab" aria-selected="true">
+          📚 Word Explorer
+        </button>
+        <button type="button" class="mode-btn" data-mode="flashcards" role="tab" aria-selected="false">
+          🗂️ Flashcards
+        </button>
+        <button type="button" class="mode-btn" data-mode="practice" role="tab" aria-selected="false">
+          🎯 Practice Quiz
+        </button>
+      </div>
+
+      <div class="filters-row">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="vocabSearch"
+            placeholder="Search words, definitions, synonyms, antonyms, or examples..."
+            aria-label="Search vocabulary"
+          />
+        </div>
+
+        <select id="scopeFilter" class="select-pill" aria-label="Filter by collection">
+          <option value="all">All Words</option>
+          <option value="saved">My Saved Deck</option>
+          <option value="learning">Learning</option>
+          <option value="mastered">Mastered</option>
+        </select>
+
+        <select id="categoryFilter" class="select-pill" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+        </select>
+
+        <select id="difficultyFilter" class="select-pill" aria-label="Filter by difficulty">
+          <option value="All">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Explorer Mode -->
+    <section id="panel-explorer" class="mode-panel" aria-live="polite">
+      <div class="results-bar">
+        <span id="resultsCountText">Showing 0 words</span>
+        <span class="speech-hint">🔊 Click Listen on any word for audio pronunciation</span>
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- Flashcards Mode -->
+    <section id="panel-flashcards" class="mode-panel hidden" aria-live="polite">
+      <div class="flashcard-stage" id="flashcardStage"></div>
+    </section>
+
+    <!-- Practice Quiz Mode -->
+    <section id="panel-practice" class="mode-panel hidden" aria-live="polite">
+      <div class="practice-wrap" id="practiceWrap"></div>
+    </section>
+  </main>
+
+  <!-- Add Custom Word Modal -->
+  <div class="modal-backdrop hidden" id="addWordModal" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="addWordTitle">Add Custom Vocabulary Word</h2>
+          <p class="modal-sub">Save your own word with pronunciation, synonyms, antonyms, and examples.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeAddWordBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="addWordForm" class="modal-form">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Word *</span>
+            <input type="text" id="cwWord" placeholder="e.g., lucid" required />
+          </label>
+          <label class="field">
+            <span>Part of Speech</span>
+            <select id="cwPos">
+              <option value="noun">noun</option>
+              <option value="verb">verb</option>
+              <option value="adjective" selected>adjective</option>
+              <option value="adverb">adverb</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Phonetic (IPA)</span>
+            <input type="text" id="cwPhonetic" placeholder="e.g., /ˈluː.sɪd/" />
+          </label>
+          <label class="field">
+            <span>Pronunciation Guide</span>
+            <input type="text" id="cwPronunciation" placeholder="e.g., LOO-sid (2 syllables)" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Category</span>
+            <input type="text" id="cwCategory" value="Custom" />
+          </label>
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="cwDifficulty">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Definition *</span>
+          <textarea id="cwDef" rows="2" placeholder="Clear, concise meaning of the word..." required></textarea>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Synonyms (comma-separated)</span>
+            <input type="text" id="cwSynonyms" placeholder="clear, articulate, coherent" />
+          </label>
+          <label class="field">
+            <span>Antonyms (comma-separated)</span>
+            <input type="text" id="cwAntonyms" placeholder="confused, vague, obscure" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Example Sentences (one per line) *</span>
+          <textarea id="cwExamples" rows="2" placeholder="Her lucid explanation made the difficult concept easy to grasp." required></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelAddWordBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Word to Deck</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="vocToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="vocabulary.js"></script>
+</body>
+</html>
