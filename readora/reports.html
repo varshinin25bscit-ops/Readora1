@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Progress &amp; Performance Reports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="dash-nav" aria-label="Reports navigation">
+      <a href="reports.html" class="active">Reports</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="library.html">Library</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+    <button type="button" class="btn btn-primary btn-sm" id="exportReportBtn">Export JSON</button>
+  </header>
+
+  <main class="container dash-main">
+    <section class="welcome-banner">
+      <div>
+        <span class="eyebrow">Progress Tracking &amp; Analytics</span>
+        <h1>Learning Statistics &amp; Performance Reports</h1>
+        <p>Monitor your overall completion percentage, quiz accuracy, and mastery across every difficulty level and topic.</p>
+      </div>
+      <div class="goal-widget">
+        <div class="goal-ring" id="overallRing">
+          <span id="overallPct">0%</span>
+        </div>
+        <div>
+          <strong>Library Completion</strong>
+          <span class="muted" id="overallRatio">0 / 5 cards</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Performance metrics">
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">✅</span>
+        <strong id="repCompleted">0%</strong>
+        <span>Completion Rate</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">🎯</span>
+        <strong id="repAccuracy">0%</strong>
+        <span>Avg. Quiz Accuracy</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">🏆</span>
+        <strong id="repBest">0%</strong>
+        <span>Highest Score</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">🗂️</span>
+        <strong id="repVocab">0</strong>
+        <span>Words Mastered/Saved</span>
+      </div>
+    </section>
+
+    <section class="dash-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Report by Difficulty Level</h2>
+          <span class="badge">Accuracy &amp; Completion</span>
+        </div>
+        <div class="cat-progress" id="difficultyReport"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Report by Category</h2>
+          <span class="badge">Topic Breakdown</span>
+        </div>
+        <div class="cat-progress" id="categoryReport"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Performance Summary</h2>
+        <span class="badge" id="statusBadge">Active Learner</span>
+      </div>
+      <p id="summaryText" style="color:var(--text-muted);font-size:0.95rem;"></p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>
