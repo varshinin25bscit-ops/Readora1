@@ -1,21 +1,63 @@
+const HISTORY_KEY = "readora_quiz_history_v1";
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(entry) {
+  const hist = loadHistory();
+  hist.unshift(entry);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 15)));
+}
+
 const select = document.getElementById("quizStorySelect");
 select.innerHTML =
-  `<option value="all">Mixed Challenge (${STORIES.reduce((n, s) => n + s.quiz.length, 0)} Qs)</option>` +
+  `<option value="all">Mixed Randomized Quiz (${STORIES.reduce((n, s) => n + s.quiz.length, 0)} Qs)</option>` +
   STORIES.map((s) => `<option value="${s.id}">${s.title} (${s.quiz.length} Qs)</option>`).join("");
 
 let questions = [];
 let idx = 0;
 let score = 0;
+let answersLog = [];
+
+function buildRandomizedQuestions(storyId) {
+  const raw =
+    storyId === "all"
+      ? STORIES.flatMap((s) => s.quiz.map((q) => ({ ...q, storyTitle: s.title })))
+      : (STORIES.find((st) => st.id === storyId) || STORIES[0]).quiz.map((q) => ({
+          ...q,
+          storyTitle: (STORIES.find((st) => st.id === storyId) || STORIES[0]).title
+        }));
+
+  return shuffle(raw).map((q) => {
+    const tagged = q.options.map((text, i) => ({ text, isCorrect: i === q.answer }));
+    const shuffledOpts = shuffle(tagged);
+    return {
+      ...q,
+      options: shuffledOpts.map((o) => o.text),
+      answer: shuffledOpts.findIndex((o) => o.isCorrect)
+    };
+  });
+}
 
 function loadQuiz(storyId) {
-  if (storyId === "all") {
-    questions = STORIES.flatMap((s) => s.quiz.map((q) => ({ ...q, storyTitle: s.title })));
-  } else {
-    const s = STORIES.find((st) => st.id === storyId) || STORIES[0];
-    questions = s.quiz.map((q) => ({ ...q, storyTitle: s.title }));
-  }
+  questions = buildRandomizedQuestions(storyId);
   idx = 0;
   score = 0;
+  answersLog = [];
   document.getElementById("qzSummary").classList.add("hidden");
   document.getElementById("qzCard").classList.remove("hidden");
   renderQuestion();
@@ -55,6 +97,7 @@ function selectAnswer(chosen) {
   const q = questions[idx];
   const isCorrect = chosen === q.answer;
   if (isCorrect) score++;
+  answersLog.push({ question: q.question, skill: q.skill, isCorrect });
 
   document.getElementById("qzScorePill").textContent = `Score: ${score}`;
   document.querySelectorAll(".option-btn").forEach((b, i) => {
@@ -83,7 +126,21 @@ function selectAnswer(chosen) {
 }
 
 function showSummary() {
-  const pct = Math.round((score / questions.length) * 100);
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  const xpEarned = score * 20;
+
+  saveHistory({
+    topic: select.value === "all" ? "Mixed Quiz" : (STORIES.find((s) => s.id === select.value)?.title || "Quiz"),
+    score,
+    total,
+    pct,
+    date: new Date().toLocaleDateString()
+  });
+
+  const hist = loadHistory();
+  const best = Math.max(...hist.map((h) => h.pct));
+
   document.getElementById("qzCard").classList.add("hidden");
   const summary = document.getElementById("qzSummary");
   summary.classList.remove("hidden");
@@ -91,10 +148,13 @@ function showSummary() {
     <div class="summary-circle">${pct}%</div>
     <h2>${pct >= 80 ? "Excellent Comprehension!" : "Great Practice!"}</h2>
     <p style="color:var(--text-muted);margin-top:0.4rem;">
-      You answered <strong>${score} out of ${questions.length}</strong> questions correctly.
+      Correct: <strong>${score}</strong> • Incorrect: <strong>${total - score}</strong> • Earned: <strong>+${xpEarned} XP</strong> • Best: <strong>${best}%</strong>
+    </p>
+    <p style="color:var(--text-muted);font-size:0.84rem;margin-top:0.35rem;">
+      Total quizzes completed on this device: <strong>${hist.length}</strong>
     </p>
     <div class="summary-buttons">
-      <button type="button" class="btn btn-ghost" id="retryBtn">Try Again</button>
+      <button type="button" class="btn btn-ghost" id="retryBtn">🔀 Shuffle &amp; Retry</button>
       <a href="dashboard.html" class="btn btn-primary">Go to Dashboard →</a>
     </div>
   `;
