@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Achievements, Rewards &amp; Certificates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="achievements.css" />
+</head>
+<body>
+  <header class="ach-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="ach-nav" aria-label="Primary navigation">
+      <a href="achievements.html" class="active">Achievements</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="challenges.html">Daily Challenges</a>
+      <a href="library.html">Library</a>
+      <a href="index.html">Reader App</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" data-set-theme="light" title="Light theme">☀️</button>
+        <button type="button" class="theme-btn" data-set-theme="sepia" title="Sepia theme">📜</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" title="Dark theme">🌙</button>
+      </div>
+      <a href="index.html" class="btn btn-primary btn-sm">Keep Learning →</a>
+    </div>
+  </header>
+
+  <main class="container ach-main">
+    <!-- Hero -->
+    <section class="ach-hero">
+      <div>
+        <span class="eyebrow">Trophy Room &amp; Credentials</span>
+        <h1>Celebrate your streaks, milestones, and mastery.</h1>
+        <p>
+          Unlock badges as you read passages, claim milestone XP rewards, protect your daily
+          learning streak, and download verified Readora completion certificates.
+        </p>
+        <div class="rank-pill" id="learnerRankPill">Rank: Apprentice Reader</div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="kpi-card">
+          <span class="kpi-label">Badges Unlocked</span>
+          <strong class="kpi-val" id="kpiBadges">0 / 10</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Learning Streak</span>
+          <strong class="kpi-val" id="kpiStreak">0 days</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total XP</span>
+          <strong class="kpi-val" id="kpiXp">0 XP</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Certificates</span>
+          <strong class="kpi-val" id="kpiCerts">0 ready</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Tabs -->
+    <div class="section-tabs" role="tablist" aria-label="Achievement sections">
+      <button type="button" class="tab-btn active" data-tab="badges" role="tab">🏅 Badges &amp; Streaks</button>
+      <button type="button" class="tab-btn" data-tab="milestones" role="tab">🎁 Milestones &amp; Rewards</button>
+      <button type="button" class="tab-btn" data-tab="certificates" role="tab">🎓 Completion Certificates</button>
+    </div>
+
+    <!-- TAB 1: Badges & Streaks -->
+    <section id="tab-badges" class="tab-panel" aria-live="polite">
+      <div class="streak-banner">
+        <div class="streak-info">
+          <div class="flame-circle" aria-hidden="true">🔥</div>
+          <div>
+            <h2 id="streakHeading">5-Day Reading Streak</h2>
+            <p id="streakSub">Consistent daily reading keeps comprehension sharp. Check in today to extend your streak!</p>
+          </div>
+        </div>
+        <div class="streak-days" id="streakWeekRow"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="checkInBtn">✓ Daily Check-In (+25 XP)</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chip-row" id="badgeFilterChips">
+          <button type="button" class="chip active" data-filter="all">All Badges</button>
+          <button type="button" class="chip" data-filter="unlocked">Unlocked</button>
+          <button type="button" class="chip" data-filter="locked">In Progress</button>
+        </div>
+        <span class="muted" id="badgeCountNote">0 unlocked</span>
+      </div>
+
+      <div class="badges-grid" id="badgesGrid"></div>
+    </section>
+
+    <!-- TAB 2: Milestones & Rewards -->
+    <section id="tab-milestones" class="tab-panel hidden" aria-live="polite">
+      <div class="panel-head-bar">
+        <div>
+          <h2>Learning Milestones &amp; Claimable Rewards</h2>
+          <p class="muted">Reach reading, vocabulary, and accuracy targets to claim bonus XP and honors.</p>
+        </div>
+        <span class="pill pill-primary" id="rewardsClaimedBadge">0 claimed</span>
+      </div>
+      <div class="milestones-list" id="milestonesList"></div>
+    </section>
+
+    <!-- TAB 3: Completion Certificates -->
+    <section id="tab-certificates" class="tab-panel hidden" aria-live="polite">
+      <div class="cert-controls">
+        <div>
+          <h2>Completion Certificates</h2>
+          <p class="muted">Customize the recipient name and download or print your earned certificates.</p>
+        </div>
+        <label class="recipient-input">
+          <span>Recipient Name:</span>
+          <input type="text" id="certNameInput" placeholder="Enter your full name" />
+        </label>
+      </div>
+      <div class="certs-grid" id="certsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Certificate Preview Modal -->
+  <div class="modal-backdrop hidden" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="certModalTitle">Certificate Preview</h2>
+        <button type="button" class="icon-btn" id="closeCertModalBtn" aria-label="Close preview">✕</button>
+      </div>
+
+      <div class="certificate-sheet" id="certificateSheet">
+        <div class="cert-border">
+          <div class="cert-brand">
+            <span class="cert-seal" aria-hidden="true">R</span>
+            <span>READORA LEARNING STUDIO</span>
+          </div>
+          <p class="cert-kicker">CERTIFICATE OF COMPLETION</p>
+          <p class="cert-presented">This certifies that</p>
+          <h3 class="cert-recipient" id="pvRecipient">Dedicated Reader</h3>
+          <p class="cert-body" id="pvDescription"></p>
+          <div class="cert-course" id="pvCourseTitle">Foundations of Comprehension</div>
+          <div class="cert-meta-row">
+            <div>
+              <span class="meta-label">Date Issued</span>
+              <strong id="pvDate">Dec 31, 2026</strong>
+            </div>
+            <div>
+              <span class="meta-label">Verification ID</span>
+              <strong id="pvId">RDR-001</strong>
+            </div>
+            <div>
+              <span class="meta-label">Performance</span>
+              <strong id="pvScore">100%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="printCertBtn">🖨️ Print</button>
+        <button type="button" class="btn btn-primary" id="downloadCertBtn">⬇ Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="achToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="achievements.js"></script>
+</body>
+</html>
