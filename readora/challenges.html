@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Daily Reading Challenges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="challenges.css" />
+</head>
+<body>
+  <header class="ch-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="ch-nav" aria-label="Primary navigation">
+      <a href="challenges.html" class="active">Daily Challenges</a>
+      <a href="library.html">Library</a>
+      <a href="vocabulary.html">Vocabulary</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Reader App</a>
+    </nav>
+    <div class="header-actions">
+      <span class="streak-chip" id="headerStreak">🔥 5 day streak</span>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" data-set-theme="light" title="Light theme">☀️</button>
+        <button type="button" class="theme-btn" data-set-theme="sepia" title="Sepia theme">📜</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" title="Dark theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container ch-main">
+    <!-- Hero Banner -->
+    <section class="ch-hero">
+      <div class="hero-copy">
+        <span class="eyebrow" id="todayDateLabel">Daily Reading Challenge</span>
+        <h1>Build momentum with fresh passages every day.</h1>
+        <p>
+          Read a brand-new daily passage, tap highlighted words to unlock pronunciation and meanings,
+          answer comprehension questions, and hit achievable learning goals.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-val" id="statCompleted">0 / 7</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Challenge XP</span>
+          <strong class="stat-val" id="statChallengeXp">0 XP</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Avg. Accuracy</span>
+          <strong class="stat-val" id="statAvgAccuracy">0%</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Goals Met</span>
+          <strong class="stat-val" id="statGoalsMet">0 / 4</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Day Challenge Strip -->
+    <section class="day-strip-panel" aria-label="7-Day Reading Challenge Selector">
+      <div class="day-strip-head">
+        <h2>7-Day Challenge Lineup</h2>
+        <span class="muted-note">Today's challenge is highlighted — or revisit any day</span>
+      </div>
+      <div class="day-strip" id="dayStrip"></div>
+    </section>
+
+    <!-- Workspace Grid: Passage/Quiz + Achievable Learning Goals -->
+    <div class="workspace-grid">
+      <!-- Left: Active Daily Passage & Comprehension Quiz -->
+      <section class="challenge-stage" aria-live="polite">
+        <div class="stage-bar">
+          <div class="stage-pills">
+            <span class="pill pill-primary" id="chCategory">Environment</span>
+            <span class="pill pill-outline" id="chDifficulty">Beginner</span>
+            <span class="pill pill-xp" id="chReward">+75 XP</span>
+          </div>
+          <div class="stage-tools">
+            <span class="timer-pill" id="chTimer">⏱ 0:00</span>
+            <button type="button" class="icon-btn" id="fontDownBtn" title="Decrease font size">A-</button>
+            <button type="button" class="icon-btn" id="fontUpBtn" title="Increase font size">A+</button>
+          </div>
+        </div>
+
+        <h2 class="ch-title" id="chTitle">Challenge Title</h2>
+        <p class="ch-subtitle" id="chSubtitle"></p>
+
+        <div class="stage-tabs" role="tablist">
+          <button type="button" class="stage-tab active" data-stage-tab="passage" role="tab">
+            📖 Read Passage
+          </button>
+          <button type="button" class="stage-tab" data-stage-tab="quiz" role="tab">
+            📝 Comprehension Questions
+          </button>
+        </div>
+
+        <!-- Passage Panel -->
+        <div id="passagePanel" class="passage-panel">
+          <div class="passage-tip">
+            💡 Tap any <span class="vocab-sample">highlighted word</span> below to view its definition, pronunciation, and save it toward your daily goal.
+          </div>
+          <div class="passage-body" id="passageBody"></div>
+
+          <!-- Inline Vocabulary Detail Box -->
+          <div class="inline-vocab-card hidden" id="inlineVocabCard">
+            <div class="iv-head">
+              <div>
+                <strong id="ivWord">word</strong>
+                <span class="iv-pos" id="ivPos">noun</span>
+                <span class="iv-pronounce" id="ivPronounce"></span>
+              </div>
+              <div class="iv-btns">
+                <button type="button" class="icon-btn" id="ivSpeakBtn" title="Listen">🔊</button>
+                <button type="button" class="icon-btn" id="ivCloseBtn" title="Close">✕</button>
+              </div>
+            </div>
+            <p class="iv-def" id="ivDef"></p>
+            <p class="iv-ex" id="ivEx"></p>
+            <button type="button" class="btn btn-primary btn-sm" id="ivSaveBtn">+ Save to Vocabulary</button>
+          </div>
+
+          <div class="passage-footer">
+            <span class="meta-text" id="chMetaText">2 min read • 190 words</span>
+            <button type="button" class="btn btn-primary" id="goToQuizBtn">
+              Answer Comprehension Questions →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Panel -->
+        <div id="quizPanel" class="quiz-panel hidden"></div>
+      </section>
+
+      <!-- Right: Achievable Learning Goals -->
+      <aside class="goals-column">
+        <section class="goals-card">
+          <div class="goals-head">
+            <div>
+              <h2>Achievable Learning Goals</h2>
+              <p class="goals-sub">Small, clear milestones you can complete today</p>
+            </div>
+            <span class="pill pill-success" id="goalsRatioBadge">0 / 4</span>
+          </div>
+
+          <div class="target-selector">
+            <label for="weeklyTargetSelect">Weekly Sprint Target:</label>
+            <select id="weeklyTargetSelect">
+              <option value="3">3 challenges / week (Gentle)</option>
+              <option value="5">5 challenges / week (Steady)</option>
+              <option value="7">7 challenges / week (All-In)</option>
+            </select>
+          </div>
+
+          <div class="goals-list" id="goalsList"></div>
+        </section>
+
+        <section class="goals-card">
+          <div class="goals-head">
+            <div>
+              <h2>Challenge Tips</h2>
+              <p class="goals-sub">How to get the most out of every passage</p>
+            </div>
+          </div>
+          <ul class="tips-list">
+            <li>Read once for the big picture before tapping definitions.</li>
+            <li>Aim for 75%+ accuracy on the comprehension questions.</li>
+            <li>Save new words so they sync straight into your Vocabulary Deck.</li>
+          </ul>
+          <a href="vocabulary.html" class="btn btn-ghost full-width" style="margin-top:0.85rem;">
+            Review Saved Words in Studio →
+          </a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="chToast" role="status" aria-live="polite"></div>
+
+  <script src="challenges.js"></script>
+</body>
+</html>
