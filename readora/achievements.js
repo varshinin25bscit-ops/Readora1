@@ -592,6 +592,12 @@ function bindEvents() {
     }
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.getElementById("certModal").classList.add("hidden");
+    }
+  });
+
   document.getElementById("printCertBtn").addEventListener("click", () => {
     if (typeof window.print === "function") window.print();
   });

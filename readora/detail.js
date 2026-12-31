@@ -162,7 +162,12 @@ function renderDetail(id) {
     .map((p) => `<p>${p.replace(/\[\[(\w+)\]\]/g, "<mark>$1</mark>")}</p>`)
     .join("");
 
-  const extra = DETAIL_EXTRAS[s.id] || { objectives: [], takeaways: [] };
+  const extra = DETAIL_EXTRAS[s.id] || {
+    objectives: [`Understand the central ideas of "${s.title}".`, "Interpret key vocabulary in context."],
+    takeaways: [s.summary || s.subtitle]
+  };
+  const quizLink = document.getElementById("detReaderQuizLink");
+  if (quizLink) quizLink.href = `index.html?story=${s.id}`;
   document.getElementById("detObjectives").innerHTML = extra.objectives
     .map((o) => `<li>${o}</li>`)
     .join("");

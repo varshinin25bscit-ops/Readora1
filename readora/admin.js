@@ -522,6 +522,10 @@ function bindEvents() {
     if (e.target.id === "cardModal") closeCardModal();
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCardModal();
+  });
+
   document.getElementById("cfParagraphs").addEventListener("input", updatePassageWordStats);
   document.getElementById("addVocabRowBtn").addEventListener("click", () => addVocabRow());
 

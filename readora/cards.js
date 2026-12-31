@@ -70,6 +70,9 @@ function loadSaved() {
 
 function saveSaved(arr) {
   localStorage.setItem(SAVED_CARDS_KEY, JSON.stringify(arr));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveBookmarks(arr).catch(() => {});
+  }
 }
 
 function renderCard() {
@@ -89,13 +92,18 @@ function renderCard() {
   const bm = document.getElementById("bookmarkBtn");
   bm.textContent = isSaved ? "★ Saved" : "☆ Save";
   bm.classList.toggle("saved", isSaved);
+  const readerLink = document.getElementById("cardsReaderLink");
+  if (readerLink) readerLink.href = `index.html?story=${s.id}`;
 
   document.querySelectorAll(".tab-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === activeTab);
   });
 
   const panel = document.getElementById("cardPanel");
-  const extra = ENRICHMENT[s.id] || { concepts: [], examples: [] };
+  const extra = ENRICHMENT[s.id] || {
+    concepts: [{ title: s.category, desc: s.summary || s.subtitle }],
+    examples: [{ title: "Applied Reading", desc: `Use "${s.title}" to practice identifying main ideas and context clues.` }]
+  };
 
   if (activeTab === "passage") {
     panel.innerHTML = `<div class="passage-text">${s.paragraphs

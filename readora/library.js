@@ -82,7 +82,10 @@ function cardHTML(s) {
         <p class="card-desc">${s.subtitle} ${s.summary}</p>
         <div class="card-meta">
           <span>${s.readTime} • ${s.wordCount} words</span>
-          <a href="index.html" class="card-action">Read →</a>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <a href="detail.html?id=${s.id}" style="color:var(--text-muted);font-weight:700;">Details</a>
+            <a href="index.html?story=${s.id}" class="card-action">Read →</a>
+          </div>
         </div>
       </div>
     </article>`;

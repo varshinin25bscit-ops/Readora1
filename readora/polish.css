@@ -1,0 +1,155 @@
+/* Global Accessibility, Performance & Cross-Device Responsive Polish */
+html,
+body {
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Keyboard Focus Visibility */
+:focus-visible {
+  outline: 3px solid var(--primary, #3b5bdb);
+  outline-offset: 2px;
+}
+
+/* Skip to Main Content Link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 999;
+  background: var(--primary, #3b5bdb);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.85rem;
+}
+
+/* Motion Reduction Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tablet & Mobile Responsive Header Navigation (No Hidden Nav Dead-Ends) */
+@media (max-width: 960px) {
+  header[class$="-header"],
+  .site-header .nav-bar {
+    flex-wrap: wrap;
+    row-gap: 0.55rem;
+  }
+
+  .ach-nav,
+  .adm-nav,
+  .cards-nav,
+  .ch-nav,
+  .dash-nav,
+  .db-nav,
+  .det-nav,
+  .fb-nav,
+  .lib-nav,
+  .lvl-nav,
+  .notes-nav,
+  .qz-nav,
+  .rec-nav,
+  .tf-nav,
+  .voc-nav,
+  .nav-links {
+    display: flex !important;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.15rem;
+    border-top: 1px solid var(--border, #e5e0d6);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ach-nav::-webkit-scrollbar,
+  .adm-nav::-webkit-scrollbar,
+  .cards-nav::-webkit-scrollbar,
+  .ch-nav::-webkit-scrollbar,
+  .dash-nav::-webkit-scrollbar,
+  .db-nav::-webkit-scrollbar,
+  .det-nav::-webkit-scrollbar,
+  .fb-nav::-webkit-scrollbar,
+  .lib-nav::-webkit-scrollbar,
+  .lvl-nav::-webkit-scrollbar,
+  .notes-nav::-webkit-scrollbar,
+  .qz-nav::-webkit-scrollbar,
+  .rec-nav::-webkit-scrollbar,
+  .tf-nav::-webkit-scrollbar,
+  .voc-nav::-webkit-scrollbar,
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ach-nav a,
+  .adm-nav a,
+  .cards-nav a,
+  .ch-nav a,
+  .dash-nav a,
+  .db-nav a,
+  .det-nav a,
+  .fb-nav a,
+  .lib-nav a,
+  .lvl-nav a,
+  .notes-nav a,
+  .qz-nav a,
+  .rec-nav a,
+  .tf-nav a,
+  .voc-nav a,
+  .nav-links a {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Tablet Touch Comfort */
+@media (max-width: 1024px) {
+  .btn,
+  .tab-btn,
+  .chip,
+  .mode-btn,
+  .select-pill,
+  .select-control {
+    min-height: 40px;
+  }
+}
+
+/* Mobile Narrow Viewport Safeguards */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 1.25rem) !important;
+  }
+
+  .btn-lg {
+    width: 100%;
+  }
+}

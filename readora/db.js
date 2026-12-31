@@ -333,8 +333,14 @@
     inspectRawEncryptedRecord
   };
 
-  /* Auto-sync on load in browser environments */
+  /* Defer background sync so initial page paint stays snappy */
   if (typeof window !== "undefined") {
-    syncAllStores().catch(() => {});
+    const runIdle =
+      typeof requestIdleCallback === "function"
+        ? (fn) => requestIdleCallback(fn, { timeout: 1000 })
+        : (fn) => setTimeout(fn, 120);
+    runIdle(() => {
+      syncAllStores().catch(() => {});
+    });
   }
 })(typeof window !== "undefined" ? window : globalThis);

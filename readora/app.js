@@ -152,16 +152,16 @@ function renderStoryGrid() {
       const done = state.completed.includes(s.id);
       const score = state.scoresByStory[s.id];
       return `
-        <article class="story-card" data-story-id="${s.id}" tabindex="0" role="button" aria-label="Open ${s.title}">
+        <article class="story-card" data-story-id="${escapeNoteHtml(s.id)}" tabindex="0" role="button" aria-label="Open ${escapeNoteHtml(s.title)}">
           <div class="story-cover" style="background: ${s.gradient}">
-            <span class="pill pill-glass">${s.category}</span>
-            <span class="story-emoji" aria-hidden="true">${s.emoji}</span>
+            <span class="pill pill-glass">${escapeNoteHtml(s.category)}</span>
+            <span class="story-emoji" aria-hidden="true">${escapeNoteHtml(s.emoji)}</span>
           </div>
           <div class="story-card-body">
-            <h3 class="story-title">${s.title}</h3>
-            <p class="story-desc">${s.summary}</p>
+            <h3 class="story-title">${escapeNoteHtml(s.title)}</h3>
+            <p class="story-desc">${escapeNoteHtml(s.summary)}</p>
             <div class="story-footer">
-              <span>${s.readTime} • ${s.difficulty}</span>
+              <span>${escapeNoteHtml(s.readTime)} • ${escapeNoteHtml(s.difficulty)}</span>
               ${
                 done
                   ? `<span class="pill pill-done">✓ ${score !== undefined ? score + "%" : "Done"}</span>`
@@ -176,7 +176,10 @@ function renderStoryGrid() {
   grid.querySelectorAll(".story-card").forEach((card) => {
     card.addEventListener("click", () => openStory(card.dataset.storyId));
     card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") openStory(card.dataset.storyId);
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openStory(card.dataset.storyId);
+      }
     });
   });
 }
@@ -203,8 +206,9 @@ function openStory(storyId) {
   const body = document.getElementById("readerBody");
   body.innerHTML = currentStory.paragraphs
     .map((p, idx) => {
-      const formatted = p.replace(/\[\[(\w+)\]\]/g, (_, word) => {
-        return `<span class="vocab-word" data-word="${word}">${word}</span>`;
+      const safeP = escapeNoteHtml(p);
+      const formatted = safeP.replace(/\[\[(\w+)\]\]/g, (_, word) => {
+        return `<span class="vocab-word" data-word="${word}" role="button" tabindex="0" aria-label="View definition for ${word}">${word}</span>`;
       });
       const isMarked = savedBookmarks.includes(idx);
       return `<p class="${isMarked ? "bookmarked" : ""}" data-pidx="${idx}">${formatted}</p>`;
@@ -216,10 +220,20 @@ function openStory(storyId) {
       e.stopPropagation();
       openPopover(span.dataset.word, span);
     });
+    span.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        openPopover(span.dataset.word, span);
+      }
+    });
   });
 
   body.querySelectorAll("p").forEach((p) => {
     p.addEventListener("click", () => {
+      if (typeof window !== "undefined" && window.getSelection && window.getSelection().toString().trim()) {
+        return;
+      }
       const idx = Number(p.dataset.pidx);
       if (!state.bookmarks[currentStory.id]) state.bookmarks[currentStory.id] = [];
       const arr = state.bookmarks[currentStory.id];
@@ -614,6 +628,12 @@ function renderVocabulary() {
 
   const card = document.getElementById("activeFlashcard");
   card.addEventListener("click", () => card.classList.toggle("flipped"));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      card.classList.toggle("flipped");
+    }
+  });
   document.getElementById("fcSpeakWordBtn").addEventListener("click", (e) => {
     e.stopPropagation();
     speakVocabWord(item.word);
@@ -843,11 +863,26 @@ function bindEvents() {
     readerNoteCancel.addEventListener("click", resetReaderNoteForm);
   }
 
-  window.addEventListener("scroll", () => {
-    if (!document.getElementById("view-reader").classList.contains("active")) return;
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
-    document.getElementById("readingProgressFill").style.width = `${pct}%`;
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking || !document.getElementById("view-reader").classList.contains("active")) return;
+      scrollTicking = true;
+      const run = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+        document.getElementById("readingProgressFill").style.width = `${pct}%`;
+        scrollTicking = false;
+      };
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+      else run();
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePopover();
   });
 
   document.addEventListener("click", (e) => {

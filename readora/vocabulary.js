@@ -701,6 +701,10 @@ function bindEvents() {
     if (e.target.id === "addWordModal") closeAddModal();
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAddModal();
+  });
+
   document.getElementById("addWordForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const word = document.getElementById("cwWord").value.trim();

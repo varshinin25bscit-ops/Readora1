@@ -82,7 +82,7 @@ function renderLevel(level) {
             <p>${s.summary}</p>
             <div class="story-meta">
               <span>${s.readTime} • ${s.quiz.length} questions</span>
-              <a href="index.html" class="story-link">Start →</a>
+              <a href="index.html?story=${s.id}" class="story-link">Start →</a>
             </div>
           </article>`;
         })
