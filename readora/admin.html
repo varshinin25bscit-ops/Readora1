@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Administrator Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="adm-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <div>
+        <span class="brand-name">Readora</span>
+        <span class="brand-role">Admin CMS</span>
+      </div>
+    </a>
+    <nav class="adm-nav" aria-label="Primary navigation">
+      <a href="admin.html" class="active">Admin Studio</a>
+      <a href="library.html">Library</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Reader App</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" data-set-theme="light" title="Light theme">☀️</button>
+        <button type="button" class="theme-btn" data-set-theme="sepia" title="Sepia theme">📜</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" title="Dark theme">🌙</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="openNewCardBtn">+ New Reading Card</button>
+    </div>
+  </header>
+
+  <main class="container adm-main">
+    <!-- Hero -->
+    <section class="adm-hero">
+      <div>
+        <span class="eyebrow">Content Management &amp; Curriculum Control</span>
+        <h1>Readora Administrator Dashboard</h1>
+        <p>
+          Create, update, organize, and delete reading comprehension cards, passages, categories,
+          and multiple-choice quiz questions—changes sync instantly across the entire app.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-light btn-sm" id="exportCatalogBtn">⬇ Export Catalog JSON</button>
+          <label class="btn btn-outline-light btn-sm" for="importCatalogInput" style="cursor:pointer;">
+            ⬆ Import JSON
+            <input type="file" id="importCatalogInput" accept="application/json" class="hidden" />
+          </label>
+          <button type="button" class="btn btn-outline-light btn-sm" id="resetCatalogBtn">↺ Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="kpi-box">
+          <span class="kpi-label">Reading Cards</span>
+          <strong class="kpi-val" id="statCards">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Categories</span>
+          <strong class="kpi-val" id="statCategories">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Quiz Questions</span>
+          <strong class="kpi-val" id="statQuestions">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Passage Words</span>
+          <strong class="kpi-val" id="statWords">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Tabs -->
+    <div class="adm-tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="tab-btn active" data-tab="cards" role="tab">📚 Reading Cards &amp; Passages</button>
+      <button type="button" class="tab-btn" data-tab="quizzes" role="tab">📝 Quiz Questions</button>
+      <button type="button" class="tab-btn" data-tab="categories" role="tab">🏷️ Categories</button>
+      <button type="button" class="tab-btn" data-tab="organizer" role="tab">🗂️ Curriculum Overview</button>
+    </div>
+
+    <!-- TAB 1: Reading Cards & Passages -->
+    <section id="tab-cards" class="tab-panel" aria-live="polite">
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="cardSearch" placeholder="Search cards by title, summary, or passage..." aria-label="Search cards" />
+        </div>
+        <select id="cardCatFilter" class="select-pill" aria-label="Filter by category"></select>
+        <select id="cardDiffFilter" class="select-pill" aria-label="Filter by difficulty">
+          <option value="All">All Difficulties</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="cards-table-wrap" id="cardsTableWrap"></div>
+    </section>
+
+    <!-- TAB 2: Quiz Questions Manager -->
+    <section id="tab-quizzes" class="tab-panel hidden" aria-live="polite">
+      <div class="quiz-mgr-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="quizFormHeading">Add Quiz Question</h2>
+            <span class="pill pill-primary hidden" id="quizEditingBadge">Editing</span>
+          </div>
+
+          <form id="quizForm" class="form-stack">
+            <label class="field">
+              <span>Target Reading Card</span>
+              <select id="qzStorySelect" required></select>
+            </label>
+
+            <label class="field">
+              <span>Comprehension Skill Tag</span>
+              <select id="qzSkill">
+                <option value="Main Idea">Main Idea</option>
+                <option value="Inference">Inference</option>
+                <option value="Vocabulary">Vocabulary</option>
+                <option value="Detail Recall">Detail Recall</option>
+                <option value="Critical Thinking">Critical Thinking</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Question Prompt *</span>
+              <textarea id="qzPrompt" rows="2" placeholder="Enter the multiple-choice comprehension question..." required></textarea>
+            </label>
+
+            <div class="options-editor">
+              <label class="field">
+                <span>Option A *</span>
+                <input type="text" id="qzOpt0" placeholder="Choice A" required />
+              </label>
+              <label class="field">
+                <span>Option B *</span>
+                <input type="text" id="qzOpt1" placeholder="Choice B" required />
+              </label>
+              <label class="field">
+                <span>Option C *</span>
+                <input type="text" id="qzOpt2" placeholder="Choice C" required />
+              </label>
+              <label class="field">
+                <span>Option D *</span>
+                <input type="text" id="qzOpt3" placeholder="Choice D" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Correct Option</span>
+              <select id="qzAnswer">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Feedback Explanation *</span>
+              <textarea id="qzExplanation" rows="2" placeholder="Explain why this answer is correct..." required></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="qzSaveBtn">Add Question</button>
+              <button type="button" class="btn btn-ghost hidden" id="qzCancelBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Questions for Selected Card</h2>
+              <p class="muted" id="qzListSubtitle">Select a reading card to manage its questions</p>
+            </div>
+            <span class="pill pill-primary" id="qzCountBadge">0 Qs</span>
+          </div>
+          <div class="quiz-list" id="quizQuestionsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Categories Manager -->
+    <section id="tab-categories" class="tab-panel hidden" aria-live="polite">
+      <div class="cat-mgr-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Create Category</h2>
+          </div>
+          <form id="categoryForm" class="form-stack">
+            <label class="field">
+              <span>Category Name *</span>
+              <input type="text" id="newCatInput" placeholder="e.g., Astronomy, Economics, Philosophy" required />
+            </label>
+            <button type="submit" class="btn btn-primary">+ Add Category</button>
+          </form>
+          <p class="muted" style="margin-top:1rem;">
+            Renaming a category automatically updates all reading cards assigned to it.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Managed Categories</h2>
+            <span class="pill pill-primary" id="catCountBadge">0 total</span>
+          </div>
+          <div class="cat-list" id="categoriesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Curriculum Overview / Passage Organizer -->
+    <section id="tab-organizer" class="tab-panel hidden" aria-live="polite">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Curriculum &amp; Passage Balance</h2>
+            <p class="muted">Inspect word counts, paragraph depth, quiz coverage, and difficulty distribution.</p>
+          </div>
+        </div>
+        <div class="organizer-grid" id="organizerGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create / Edit Reading Card & Passage Modal -->
+  <div class="modal-backdrop hidden" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="cardModalTitle">Create Reading Card</h2>
+          <p class="muted">Configure card metadata, passage paragraphs, and vocabulary highlights.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeCardModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="cardForm" class="form-stack">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Card Title *</span>
+            <input type="text" id="cfTitle" placeholder="e.g., Voyagers of the Solar Wind" required />
+          </label>
+          <label class="field">
+            <span>Emoji Icon</span>
+            <input type="text" id="cfEmoji" value="📘" maxlength="4" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Subtitle *</span>
+          <input type="text" id="cfSubtitle" placeholder="Brief engaging hook shown under the title..." required />
+        </label>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>Category *</span>
+            <select id="cfCategory" required></select>
+          </label>
+          <label class="field">
+            <span>Difficulty *</span>
+            <select id="cfDifficulty" required>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Cover Theme</span>
+            <select id="cfGradient">
+              <option value="linear-gradient(135deg, #0b7285 0%, #1971c2 100%)">Ocean Blue</option>
+              <option value="linear-gradient(135deg, #5f3dc4 0%, #3b5bdb 100%)">Royal Indigo</option>
+              <option value="linear-gradient(135deg, #087f5b 0%, #2b8a3e 100%)">Forest Emerald</option>
+              <option value="linear-gradient(135deg, #c2410c 0%, #d97706 100%)">Amber Sunset</option>
+              <option value="linear-gradient(135deg, #be185d 0%, #9333ea 100%)">Berry Plum</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Library Card Description / Summary *</span>
+          <input type="text" id="cfSummary" placeholder="Concise overview shown in the library grid..." required />
+        </label>
+
+        <label class="field">
+          <span>Passage Paragraphs (separate paragraphs with a blank line; wrap vocab words in [[word]]) *</span>
+          <textarea
+            id="cfParagraphs"
+            rows="6"
+            placeholder="First paragraph of the reading passage...&#10;&#10;Second paragraph highlighting [[keyterm]] inside double brackets..."
+            required
+          ></textarea>
+          <small class="muted" id="cfWordStats">0 paragraphs • 0 words • ~1 min read</small>
+        </label>
+
+        <div class="vocab-builder">
+          <div class="vocab-builder-head">
+            <span>Passage Vocabulary Terms (optional)</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="addVocabRowBtn">+ Add Term</button>
+          </div>
+          <div id="vocabRowsContainer" class="vocab-rows"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelCardModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveCardBtn">Save Reading Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="admToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

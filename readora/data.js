@@ -1,4 +1,4 @@
-const STORIES = [
+const DEFAULT_STORIES = [
   {
     id: "bioluminescent-oceans",
     title: "Lanterns of the Deep Sea",
@@ -587,9 +587,71 @@ const VOCAB_EXTRAS = [
   }
 ];
 
+const ADMIN_STORIES_KEY = "readora_admin_stories_v1";
+const ADMIN_CATEGORIES_KEY = "readora_admin_categories_v1";
+
+function loadManagedStories() {
+  try {
+    if (typeof localStorage !== "undefined") {
+      const raw = localStorage.getItem(ADMIN_STORIES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    }
+  } catch {
+    // Ignore storage read errors and fall back to defaults
+  }
+  return DEFAULT_STORIES.map((s) => JSON.parse(JSON.stringify(s)));
+}
+
+let STORIES = loadManagedStories();
+
+function loadManagedCategories() {
+  const fromStories = STORIES.map((s) => s.category).filter(Boolean);
+  try {
+    if (typeof localStorage !== "undefined") {
+      const raw = localStorage.getItem(ADMIN_CATEGORIES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return [...new Set([...parsed, ...fromStories])];
+        }
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return [...new Set(["Science", "History", "Psychology", "Technology", "Literature", ...fromStories])];
+}
+
+let ADMIN_CATEGORIES = loadManagedCategories();
+
+function saveManagedStories(list) {
+  STORIES = list;
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(ADMIN_STORIES_KEY, JSON.stringify(list));
+    }
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
+function saveManagedCategories(cats) {
+  ADMIN_CATEGORIES = [...new Set(cats.map((c) => String(c).trim()).filter(Boolean))];
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(ADMIN_CATEGORIES_KEY, JSON.stringify(ADMIN_CATEGORIES));
+    }
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
 const VOCAB_CATALOG = [
   ...STORIES.flatMap((s) =>
-    Object.entries(s.vocab).map(([word, entry]) => ({
+    Object.entries(s.vocab || {}).map(([word, entry]) => ({
       word,
       category: s.category,
       difficulty: s.difficulty,
