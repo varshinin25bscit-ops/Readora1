@@ -4,8 +4,34 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { DatabaseSync } = require("node:sqlite");
 
-const PORT = Number(process.env.PORT) || 3080;
 const ROOT_DIR = __dirname;
+
+function loadDotEnv() {
+  const envPath = path.join(ROOT_DIR, ".env");
+  if (!fs.existsSync(envPath)) return;
+  try {
+    const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq <= 0) continue;
+      const key = trimmed.slice(0, eq).trim();
+      let val = trimmed.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (!(key in process.env)) process.env[key] = val;
+    }
+  } catch {
+    // Ignore malformed .env
+  }
+}
+
+loadDotEnv();
+
+const PORT = Number(process.env.PORT) || 8080;
+const HOST = process.env.HOST || "0.0.0.0";
 const DB_PATH = process.env.READORA_DB_PATH || path.join(ROOT_DIR, "readora.db");
 const SCHEMA_PATH = path.join(ROOT_DIR, "schema.sql");
 const SESSION_COOKIE = "readora_sid";
@@ -16,8 +42,12 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".ico": "image/x-icon"
 };
 
@@ -59,12 +89,18 @@ function parseCookies(req) {
 function sendJson(res, status, data, extraHeaders = {}) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     ...extraHeaders
   });
   res.end(JSON.stringify(data));
+}
+
+function cookieFlags(req, maxAgeSec) {
+  const isHttps = req.headers["x-forwarded-proto"] === "https" || process.env.COOKIE_SECURE === "true";
+  return `HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSec}${isHttps ? "; Secure" : ""}`;
 }
 
 function readJsonBody(req) {
@@ -238,7 +274,7 @@ function createServer(dbPath = DB_PATH) {
           201,
           { user },
           {
-            "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${7 * 86400}`
+            "Set-Cookie": `${SESSION_COOKIE}=${token}; ${cookieFlags(req, 7 * 86400)}`
           }
         );
       }
@@ -269,7 +305,7 @@ function createServer(dbPath = DB_PATH) {
             }
           },
           {
-            "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}`
+            "Set-Cookie": `${SESSION_COOKIE}=${token}; ${cookieFlags(req, maxAge)}`
           }
         );
       }
@@ -283,7 +319,7 @@ function createServer(dbPath = DB_PATH) {
           res,
           200,
           { ok: true },
-          { "Set-Cookie": `${SESSION_COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0` }
+          { "Set-Cookie": `${SESSION_COOKIE}=; ${cookieFlags(req, 0)}` }
         );
       }
 
@@ -517,14 +553,28 @@ function createServer(dbPath = DB_PATH) {
       if (!safePath.startsWith(ROOT_DIR)) {
         return sendJson(res, 403, { error: "Forbidden" });
       }
-      if (safePath.endsWith(".db") || safePath.endsWith(".sql") || safePath.endsWith("server.js")) {
+      const baseName = path.basename(safePath);
+      if (
+        safePath.endsWith(".db") ||
+        safePath.endsWith(".db-wal") ||
+        safePath.endsWith(".db-shm") ||
+        safePath.endsWith(".sql") ||
+        baseName === ".env" ||
+        baseName === "server.js" ||
+        baseName === "test-db.js" ||
+        baseName === "test-all.js"
+      ) {
         return sendJson(res, 403, { error: "Protected file" });
       }
       if (fs.existsSync(safePath) && fs.statSync(safePath).isFile()) {
         const ext = path.extname(safePath).toLowerCase();
+        const cacheHeader = ext === ".html" ? "no-cache" : "public, max-age=300";
         res.writeHead(200, {
           "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-          "X-Content-Type-Options": "nosniff"
+          "Cache-Control": cacheHeader,
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Referrer-Policy": "strict-origin-when-cross-origin"
         });
         return fs.createReadStream(safePath).pipe(res);
       }
@@ -548,9 +598,16 @@ function createServer(dbPath = DB_PATH) {
 
 if (require.main === module) {
   const { server } = createServer();
-  server.listen(PORT, () => {
+  server.listen(PORT, HOST, () => {
     console.log(`Readora Secure Server running at http://localhost:${PORT}/landing.html`);
   });
+
+  const shutdown = () => {
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  };
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
 }
 
 module.exports = {

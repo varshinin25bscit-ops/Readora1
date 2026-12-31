@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: readora-studio
+    runtime: node
+    plan: free
+    rootDir: readora
+    buildCommand: node test-db.js
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: READORA_DB_PATH
+        value: /opt/render/project/src/readora/readora.db

@@ -1,3 +1,8 @@
 readora.db
 readora.db-wal
 readora.db-shm
+.env
+www/
+node_modules/
+android/app/build/
+android/.gradle/

@@ -1,11 +1,14 @@
 {
   "name": "readora-app",
   "version": "1.0.0",
-  "description": "Readora interactive reading comprehension studio with secure SQLite + Encrypted IndexedDB persistence",
+  "description": "Readora interactive reading comprehension & vocabulary studio with SQLite + AES-GCM IndexedDB persistence",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test:db": "node test-db.js"
+    "test": "node test-all.js",
+    "test:db": "node test-db.js",
+    "cap:sync": "npx cap sync android",
+    "android:build": "cd android && ./gradlew assembleDebug"
   },
   "engines": {
     "node": ">=22.5.0"

@@ -1,0 +1,60 @@
+name: Readora Android APK Build & Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "readora/**"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: readora
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Run web & database tests before packaging
+        run: node test-all.js
+
+      - name: Prepare web assets for Android
+        run: node prepare-www.js
+
+      - name: Install Capacitor CLI & Android platform
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install @capacitor/core @capacitor/cli @capacitor/android --no-save
+          if [ ! -d "android" ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Build & verify Android Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug testDebugUnitTest
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Readora Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: readora-android-debug-apk
+          path: readora/android/app/build/outputs/apk/debug/app-debug.apk
