@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Fill-in-the-Blank Exercises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="fillblanks.css" />
+</head>
+<body>
+  <header class="fb-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="fb-nav" aria-label="Navigation">
+      <a href="fillblanks.html" class="active">Fill Blanks</a>
+      <a href="truefalse.html">True / False</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="cards.html">Cards</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <select id="fbFilter" class="filter-select" aria-label="Filter by skill">
+      <option value="All">All Skills</option>
+      <option value="Vocabulary">Vocabulary</option>
+      <option value="Grammar">Grammar</option>
+      <option value="Context">Context</option>
+    </select>
+  </header>
+
+  <main class="container fb-main">
+    <div class="progress-meta">
+      <span id="fbLabel">Exercise 1 of 8</span>
+      <span id="fbScore" class="score-pill">Score: 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="fbFill"></div>
+    </div>
+
+    <section class="fb-card" id="fbCard" aria-live="polite"></section>
+    <section class="fb-card fb-summary hidden" id="fbSummary" aria-live="polite"></section>
+  </main>
+
+  <script src="fillblanks.js"></script>
+</body>
+</html>
