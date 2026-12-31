@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Account &amp; Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <header class="auth-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <a href="index.html" class="btn btn-ghost btn-sm">Open App →</a>
+  </header>
+
+  <main class="auth-main">
+    <!-- Auth Card (Login / Register) -->
+    <section class="card auth-card" id="authSection">
+      <div class="auth-tabs" role="tablist">
+        <button class="tab-btn active" id="tabLogin" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button class="tab-btn" id="tabRegister" type="button" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div class="alert hidden" id="authAlert" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="form" novalidate>
+        <div>
+          <h1>Welcome back</h1>
+          <p class="subtitle">Sign in to continue your reading streak and saved vocabulary.</p>
+        </div>
+
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="rememberMe" checked />
+          <span>Keep me signed in on this device</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="form hidden" novalidate>
+        <div>
+          <h1>Create your account</h1>
+          <p class="subtitle">Passwords are salted and hashed locally using Web Crypto (SHA-256).</p>
+        </div>
+
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" id="regName" placeholder="Alex Rivera" required autocomplete="name" />
+        </label>
+
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="regEmail" placeholder="alex@example.com" required autocomplete="email" />
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="regPassword" placeholder="At least 8 characters" required autocomplete="new-password" />
+          <div class="strength-bar">
+            <div class="strength-fill" id="strengthFill"></div>
+          </div>
+          <small class="strength-text" id="strengthText">Use 8+ chars with uppercase, numbers, and symbols.</small>
+        </label>
+
+        <label class="field">
+          <span>Confirm Password</span>
+          <input type="password" id="regConfirm" placeholder="Re-enter password" required autocomplete="new-password" />
+        </label>
+
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+
+      <p class="security-note">
+        🔒 Demo Notice: Credentials are protected with random salt + SHA-256 via Web Crypto API and stored in browser storage for this static demo.
+      </p>
+    </section>
+
+    <!-- Profile Management Card -->
+    <section class="card profile-card hidden" id="profileSection">
+      <div class="profile-top">
+        <div class="avatar" id="profileAvatar">A</div>
+        <div class="profile-meta">
+          <h1 id="profileHeading">Reader Profile</h1>
+          <p id="profileEmailText" class="subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Log Out</button>
+      </div>
+
+      <div class="alert hidden" id="profileAlert" role="alert"></div>
+
+      <form id="profileForm" class="form" novalidate>
+        <h2>Profile Details</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>Display Name</span>
+            <input type="text" id="profName" required />
+          </label>
+          <label class="field">
+            <span>Daily Reading Goal (stories)</span>
+            <input type="number" id="profGoal" min="1" max="20" value="2" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Preferred Reading Theme</span>
+          <select id="profTheme">
+            <option value="light">Light (Editorial Cream)</option>
+            <option value="sepia">Sepia (Warm Paper)</option>
+            <option value="dark">Dark (Night Mode)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Short Bio</span>
+          <textarea id="profBio" rows="2" placeholder="Tell us what you love reading..."></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+      </form>
+
+      <hr class="divider" />
+
+      <form id="passwordForm" class="form" novalidate>
+        <h2>Change Password</h2>
+        <label class="field">
+          <span>Current Password</span>
+          <input type="password" id="currPassword" required autocomplete="current-password" />
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span>New Password</span>
+            <input type="password" id="newPassword" placeholder="At least 8 characters" required autocomplete="new-password" />
+          </label>
+          <label class="field">
+            <span>Confirm New Password</span>
+            <input type="password" id="confirmNewPassword" required autocomplete="new-password" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-ghost">Update Password</button>
+      </form>
+
+      <hr class="divider" />
+
+      <div class="danger-zone">
+        <div>
+          <h3>Delete Account</h3>
+          <p>Permanently remove your profile and credentials from this browser.</p>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="deleteAccountBtn">Delete Account</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
