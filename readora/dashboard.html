@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Personalized Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="dash-nav" aria-label="Dashboard navigation">
+      <a href="index.html">Library</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="auth.html">Profile</a>
+    </nav>
+    <a href="index.html" class="btn btn-primary btn-sm">Continue Reading →</a>
+  </header>
+
+  <main class="container dash-main">
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+      <div>
+        <span class="eyebrow">Personalized Dashboard</span>
+        <h1 id="welcomeHeading">Welcome back, Reader!</h1>
+        <p id="welcomeSub">Here is your latest reading activity, learning progress, saved cards, and achievements.</p>
+      </div>
+      <div class="goal-widget">
+        <div class="goal-ring" id="goalRing">
+          <span id="goalPercent">50%</span>
+        </div>
+        <div>
+          <strong id="goalLabel">1 / 2 Today</strong>
+          <span class="muted">Daily Reading Goal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="Summary metrics">
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">📚</span>
+        <strong id="kpiStories">0</strong>
+        <span>Stories Completed</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">🎯</span>
+        <strong id="kpiScore">0%</strong>
+        <span>Avg. Comprehension</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">🔥</span>
+        <strong id="kpiStreak">0 days</strong>
+        <span>Current Streak</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon" aria-hidden="true">⚡</span>
+        <strong id="kpiXp">0 XP</strong>
+        <span>Total Experience</span>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <section class="dash-grid">
+      <!-- Learning Progress -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Learning Progress</h2>
+          <span class="badge">Last 7 Days</span>
+        </div>
+        <div class="chart" id="weeklyChart"></div>
+        <div class="cat-progress" id="categoryProgress"></div>
+      </div>
+
+      <!-- Reading Activities -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Reading Activities</h2>
+          <a href="index.html" class="panel-link">Open Library →</a>
+        </div>
+        <ul class="activity-list" id="activityList"></ul>
+      </div>
+    </section>
+
+    <!-- Saved Cards & Recent Achievements -->
+    <section class="dash-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Saved Vocabulary Cards</h2>
+          <span class="badge" id="savedCardsCount">0 cards</span>
+        </div>
+        <div class="cards-grid" id="savedCardsGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Achievements</h2>
+          <span class="badge" id="achievementsCount">0 unlocked</span>
+        </div>
+        <div class="achievements-list" id="achievementsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
