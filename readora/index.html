@@ -46,6 +46,10 @@
           <span class="nav-icon" aria-hidden="true">⚡</span>
           <span>Daily Challenges</span>
         </a>
+        <a class="nav-item" href="notes.html" style="text-decoration:none;">
+          <span class="nav-icon" aria-hidden="true">📝</span>
+          <span>Notes</span>
+        </a>
         <a class="nav-item" href="dashboard.html" style="text-decoration:none;">
           <span class="nav-icon" aria-hidden="true">🏠</span>
           <span>Dashboard</span>
@@ -189,6 +193,25 @@
           <div class="reader-body" id="readerBody">
             <!-- Populated by JS -->
           </div>
+
+          <section class="reader-notes-section" aria-label="Personal Notes for this passage">
+            <div class="reader-notes-head">
+              <div>
+                <h3>📝 Personal Notes</h3>
+                <p>Save your thoughts, questions, or summaries for this reading card.</p>
+              </div>
+              <a href="notes.html" class="btn btn-ghost btn-sm" id="readerOpenNotesLink" style="text-decoration:none;">Full Notebook ↗</a>
+            </div>
+            <form id="readerNoteForm" class="reader-note-form">
+              <input type="text" id="readerNoteTitle" placeholder="Note title (e.g., Main idea)" required />
+              <textarea id="readerNoteContent" rows="2" placeholder="Write your note for this passage..." required></textarea>
+              <div class="reader-note-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="readerNoteSaveBtn">Save Note</button>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="readerNoteCancelBtn">Cancel</button>
+              </div>
+            </form>
+            <div class="reader-notes-list" id="readerNotesList"></div>
+          </section>
 
           <footer class="reader-footer">
             <div class="reader-cta-card">

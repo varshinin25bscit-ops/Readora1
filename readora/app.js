@@ -1,4 +1,6 @@
 const STORAGE_KEY = "readora_state_v1";
+const NOTES_KEY = "readora_notes_v1";
+let editingReaderNoteId = null;
 
 const DEFAULT_STATE = {
   theme: "light",
@@ -234,6 +236,92 @@ function openStory(storyId) {
 
   switchView("reader");
   startTimer();
+  editingReaderNoteId = null;
+  const notesLink = document.getElementById("readerOpenNotesLink");
+  if (notesLink) notesLink.href = `notes.html?story=${currentStory.id}`;
+  renderReaderNotes();
+}
+
+function escapeNoteHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function loadNotesStore() {
+  try {
+    return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveNotesStore(arr) {
+  localStorage.setItem(NOTES_KEY, JSON.stringify(arr));
+}
+
+function resetReaderNoteForm() {
+  editingReaderNoteId = null;
+  const form = document.getElementById("readerNoteForm");
+  if (form) form.reset();
+  const btn = document.getElementById("readerNoteSaveBtn");
+  if (btn) btn.textContent = "Save Note";
+  const cancelBtn = document.getElementById("readerNoteCancelBtn");
+  if (cancelBtn) cancelBtn.classList.add("hidden");
+}
+
+function renderReaderNotes() {
+  if (!currentStory) return;
+  const listEl = document.getElementById("readerNotesList");
+  if (!listEl) return;
+  const all = loadNotesStore();
+  const storyNotes = all.filter((n) => n.storyId === currentStory.id);
+
+  if (!storyNotes.length) {
+    listEl.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);">No personal notes for this passage yet.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = storyNotes
+    .map(
+      (n) => `
+      <div class="reader-note-item">
+        <div class="reader-note-top">
+          <strong>${escapeNoteHtml(n.title)}</strong>
+          <div style="display:flex;gap:0.35rem;">
+            <button type="button" class="icon-btn" data-edit-rnote="${n.id}">Edit</button>
+            <button type="button" class="icon-btn" data-del-rnote="${n.id}">Delete</button>
+          </div>
+        </div>
+        <p>${escapeNoteHtml(n.content)}</p>
+      </div>`
+    )
+    .join("");
+
+  listEl.querySelectorAll("[data-edit-rnote]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = loadNotesStore().find((n) => n.id === btn.dataset.editRnote);
+      if (!target) return;
+      editingReaderNoteId = target.id;
+      document.getElementById("readerNoteTitle").value = target.title;
+      document.getElementById("readerNoteContent").value = target.content;
+      document.getElementById("readerNoteSaveBtn").textContent = "Update Note";
+      document.getElementById("readerNoteCancelBtn").classList.remove("hidden");
+    });
+  });
+
+  listEl.querySelectorAll("[data-del-rnote]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.delRnote;
+      saveNotesStore(loadNotesStore().filter((n) => n.id !== id));
+      if (editingReaderNoteId === id) resetReaderNoteForm();
+      renderReaderNotes();
+      showToast("Note deleted");
+    });
+  });
 }
 
 function startTimer() {
@@ -708,6 +796,46 @@ function bindEvents() {
     renderProgress();
     showToast("Demo progress reset");
   });
+
+  const readerNoteForm = document.getElementById("readerNoteForm");
+  if (readerNoteForm) {
+    readerNoteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentStory) return;
+      const title = document.getElementById("readerNoteTitle").value.trim();
+      const content = document.getElementById("readerNoteContent").value.trim();
+      if (!title || !content) return;
+      const all = loadNotesStore();
+      const now = new Date().toISOString();
+      if (editingReaderNoteId) {
+        const idx = all.findIndex((n) => n.id === editingReaderNoteId);
+        if (idx >= 0) {
+          all[idx] = { ...all[idx], title, content, updatedAt: now };
+          showToast("Note updated");
+        }
+      } else {
+        all.unshift({
+          id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          storyId: currentStory.id,
+          title,
+          tag: "Key Insight",
+          content,
+          pinned: false,
+          createdAt: now,
+          updatedAt: now
+        });
+        showToast("Note saved");
+      }
+      saveNotesStore(all);
+      resetReaderNoteForm();
+      renderReaderNotes();
+    });
+  }
+
+  const readerNoteCancel = document.getElementById("readerNoteCancelBtn");
+  if (readerNoteCancel) {
+    readerNoteCancel.addEventListener("click", resetReaderNoteForm);
+  }
 
   window.addEventListener("scroll", () => {
     if (!document.getElementById("view-reader").classList.contains("active")) return;

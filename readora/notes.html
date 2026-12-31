@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Personal Reading Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+  <header class="notes-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="notes-nav" aria-label="Primary navigation">
+      <a href="notes.html" class="active">Notes</a>
+      <a href="library.html">Library</a>
+      <a href="detail.html">Reading Detail</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Reader App</a>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" data-set-theme="light" title="Light theme">☀️</button>
+        <button type="button" class="theme-btn" data-set-theme="sepia" title="Sepia theme">📜</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" title="Dark theme">🌙</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="exportNotesBtn">⬇ Export MD</button>
+    </div>
+  </header>
+
+  <main class="container notes-main">
+    <!-- Hero -->
+    <section class="notes-hero">
+      <div>
+        <span class="eyebrow">Personal Study Notebook</span>
+        <h1>Capture insights, summaries, and questions.</h1>
+        <p>
+          Write, edit, organize, and pin personal notes linked directly to any reading
+          comprehension card—everything stays saved automatically as you learn.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-label">Total Notes</span>
+          <strong class="stat-val" id="statTotalNotes">0</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Pinned</span>
+          <strong class="stat-val" id="statPinnedNotes">0</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Cards Covered</span>
+          <strong class="stat-val" id="statCardsCovered">0 / 5</strong>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Words Written</span>
+          <strong class="stat-val" id="statWordsWritten">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Grid -->
+    <div class="notes-grid">
+      <!-- Editor Panel -->
+      <section class="panel editor-panel" aria-label="Note Editor">
+        <div class="panel-head">
+          <h2 id="editorHeading">Write a New Note</h2>
+          <span class="pill pill-primary hidden" id="editingBadge">Editing Mode</span>
+        </div>
+
+        <form id="noteForm" class="note-form">
+          <label class="field">
+            <span>Reading Comprehension Card</span>
+            <select id="noteStorySelect" required></select>
+          </label>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Note Title *</span>
+              <input type="text" id="noteTitle" placeholder="e.g., Main idea on counter-illumination" required />
+            </label>
+            <label class="field">
+              <span>Note Tag</span>
+              <select id="noteTag">
+                <option value="Key Insight">Key Insight</option>
+                <option value="Summary">Summary</option>
+                <option value="Question">Question</option>
+                <option value="Vocabulary">Vocabulary</option>
+                <option value="Quote">Quote</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Your Notes *</span>
+            <textarea
+              id="noteContent"
+              rows="7"
+              placeholder="Write your takeaway, question, or summary in your own words..."
+              required
+            ></textarea>
+          </label>
+
+          <div class="editor-meta-row">
+            <label class="pin-check">
+              <input type="checkbox" id="notePinned" />
+              <span>📌 Pin note to top</span>
+            </label>
+            <span class="char-counter" id="charCounter">0 words • 0 chars</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+            <button type="button" class="btn btn-ghost hidden" id="cancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Notes List Manager -->
+      <section class="panel list-panel" aria-label="Saved Notes">
+        <div class="list-toolbar">
+          <div class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" id="notesSearch" placeholder="Search notes by title, content, or card..." aria-label="Search notes" />
+          </div>
+          <select id="filterStorySelect" class="select-pill" aria-label="Filter by reading card"></select>
+          <select id="filterTagSelect" class="select-pill" aria-label="Filter by tag">
+            <option value="All">All Tags</option>
+            <option value="Key Insight">Key Insight</option>
+            <option value="Summary">Summary</option>
+            <option value="Question">Question</option>
+            <option value="Vocabulary">Vocabulary</option>
+            <option value="Quote">Quote</option>
+          </select>
+        </div>
+
+        <div class="results-meta">
+          <span id="notesCountLabel">0 notes</span>
+          <button type="button" class="link-btn" id="clearFiltersBtn">Reset Filters</button>
+        </div>
+
+        <div class="notes-list" id="notesList" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast hidden" id="notesToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="notes.js"></script>
+</body>
+</html>

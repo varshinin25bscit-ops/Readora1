@@ -20,6 +20,7 @@
     </a>
     <nav class="det-nav" aria-label="Navigation">
       <a href="detail.html" class="active">Reading Detail</a>
+      <a href="notes.html">Notes</a>
       <a href="cards.html">Cards</a>
       <a href="library.html">Library</a>
       <a href="levels.html">Levels</a>
@@ -73,6 +74,25 @@
         <h2>Vocabulary Explanations</h2>
       </div>
       <div class="vocab-grid" id="detVocab"></div>
+    </section>
+
+    <section class="panel notes-panel" aria-label="Personal notes for this card">
+      <div class="panel-title" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <span aria-hidden="true">📝</span>
+          <h2>Personal Study Notes</h2>
+        </div>
+        <a href="notes.html" id="detAllNotesLink" style="font-size:0.84rem;font-weight:700;color:var(--primary);">Manage All Notes ↗</a>
+      </div>
+      <form id="detNoteForm" class="det-note-form">
+        <input type="text" id="detNoteTitle" placeholder="Note title..." required />
+        <textarea id="detNoteContent" rows="2" placeholder="Write a personal note for this reading card..." required></textarea>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="submit" class="btn btn-primary" id="detNoteSaveBtn">Save Note</button>
+          <button type="button" class="btn btn-ghost hidden" id="detNoteCancelBtn">Cancel</button>
+        </div>
+      </form>
+      <div id="detNotesList" class="det-notes-list"></div>
     </section>
 
     <div class="det-cta">
