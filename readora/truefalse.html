@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — True or False Exercises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="truefalse.css" />
+</head>
+<body>
+  <header class="tf-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="tf-nav" aria-label="Navigation">
+      <a href="truefalse.html" class="active">True / False</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="cards.html">Cards</a>
+      <a href="library.html">Library</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <select id="tfSelect" class="story-select" aria-label="Filter by story"></select>
+  </header>
+
+  <main class="container tf-main">
+    <div class="progress-meta">
+      <span id="tfLabel">Statement 1 of 10</span>
+      <span id="tfScore" class="score-pill">Score: 0</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="tfFill"></div>
+    </div>
+
+    <section class="tf-card" id="tfCard" aria-live="polite"></section>
+    <section class="tf-card tf-summary hidden" id="tfSummary" aria-live="polite"></section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="truefalse.js"></script>
+</body>
+</html>
