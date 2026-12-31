@@ -53,7 +53,7 @@ Readora includes `capacitor.config.json` (`com.readora.app`) and `prepare-www.js
 ```bash
 cd readora
 node prepare-www.js
-npm install @capacitor/core @capacitor/cli @capacitor/android --no-save
+npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 --no-save
 npx cap add android
 npx cap sync android
 cd android
@@ -61,4 +61,4 @@ cd android
 ```
 
 Outputs `android/app/build/outputs/apk/debug/app-debug.apk`.
-If Android SDK / JDK 17 are not installed locally, run the **Readora Android APK Build & Test** workflow on GitHub Actions (`.github/workflows/android-apk.yml`).
+If Android SDK / JDK 21 are not installed locally, run the **Readora Android APK Build & Test** workflow on GitHub Actions (`.github/workflows/android-apk.yml`).

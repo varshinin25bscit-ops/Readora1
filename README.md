@@ -97,5 +97,5 @@ Runs JS syntax checks across all scripts, HTML asset/landmark/accessibility chec
 ## GitHub Actions & Android APK Build
 
 - **CI & Deployment (`.github/workflows/ci-deploy.yml`):** Automatically validates all tests and deploys the web bundle on pushes to `main`.
-- **Android APK Pipeline (`.github/workflows/android-apk.yml`):** Configures Capacitor (`readora/capacitor.config.json`) with `readora/prepare-www.js`, Java 17, and Android SDK to build and test `app-debug.apk` (`./gradlew assembleDebug testDebugUnitTest`).
-- **Local Android Build Prerequisites:** Building and testing an `.apk` locally requires **Java JDK 17**, **Android SDK (`ANDROID_HOME`)**, **Gradle**, and an Android emulator/device (`adb`). On environments without the Android SDK installed, trigger the **Readora Android APK Build & Test** workflow in GitHub Actions to produce and download the tested `app-debug.apk` artifact.
+- **Android APK Pipeline (`.github/workflows/android-apk.yml`):** Configures Capacitor 7 (`readora/capacitor.config.json`) with `readora/prepare-www.js`, Java 21, and Android SDK to build and test `app-debug.apk` (`./gradlew assembleDebug testDebugUnitTest`).
+- **Local Android Build Prerequisites:** Building and testing an `.apk` locally requires **Java JDK 21**, **Android SDK (`ANDROID_HOME`)**, **Gradle**, and an Android emulator/device (`adb`). On environments without the Android SDK installed, the **Readora Android APK Build & Test** workflow in GitHub Actions builds, tests, and publishes the `readora-android-debug-apk` artifact automatically.

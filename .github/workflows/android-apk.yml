@@ -24,14 +24,20 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Setup Java 17 (Temurin)
+      - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Android SDK & Licenses
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
 
       - name: Run web & database tests before packaging
         run: node test-all.js
@@ -39,18 +45,18 @@ jobs:
       - name: Prepare web assets for Android
         run: node prepare-www.js
 
-      - name: Install Capacitor CLI & Android platform
+      - name: Install Capacitor 7 & scaffold Android project
         run: |
-          npm init -y >/dev/null 2>&1 || true
-          npm install @capacitor/core @capacitor/cli @capacitor/android --no-save
-          if [ ! -d "android" ]; then npx cap add android; fi
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 --no-save
+          rm -rf android
+          npx cap add android
           npx cap sync android
 
-      - name: Build & verify Android Debug APK
+      - name: Build & test Android Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug testDebugUnitTest
+          ./gradlew assembleDebug testDebugUnitTest --no-daemon
           ls -lh app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Readora Debug APK Artifact
