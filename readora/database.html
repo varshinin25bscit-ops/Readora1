@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Secure Database &amp; Sync Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="database.css" />
+</head>
+<body>
+  <header class="db-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="db-nav" aria-label="Primary navigation">
+      <a href="database.html" class="active">Database</a>
+      <a href="admin.html">Admin</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="history.html">History</a>
+      <a href="auth.html">Profile</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="syncNowBtn">⟳ Sync Database</button>
+    </div>
+  </header>
+
+  <main class="container db-main">
+    <section class="db-hero">
+      <div>
+        <span class="eyebrow">Hybrid Secure Persistence</span>
+        <h1>Encrypted Database &amp; Storage Console</h1>
+        <p>
+          Readora secures user profiles, reading content, bookmarks, quiz responses, personal notes,
+          and learning history using AES-GCM encrypted IndexedDB and an optional Node.js + SQLite
+          server (`server.js`).
+        </p>
+        <div class="status-pills">
+          <span class="status-pill" id="idbStatusPill">IndexedDB: Checking...</span>
+          <span class="status-pill" id="aesStatusPill">AES-GCM Encryption: Checking...</span>
+          <span class="status-pill" id="sqliteStatusPill">SQLite API: Checking...</span>
+        </div>
+      </div>
+      <div class="hero-actions-box">
+        <button type="button" class="btn btn-light" id="exportDbBtn">⬇ Export Full DB Snapshot</button>
+        <button type="button" class="btn btn-outline-light" id="inspectCipherBtn">🔐 Inspect Encrypted Record</button>
+        <p class="run-hint">Run local SQLite server: <code>node server.js</code> inside <code>readora/</code></p>
+      </div>
+    </section>
+
+    <section class="stores-grid" id="storesGrid" aria-live="polite"></section>
+
+    <section class="panel hidden" id="cipherPanel" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <h2>Encrypted At-Rest Record Preview (`ReadoraSecureDB`)</h2>
+          <p class="muted">Raw ciphertext &amp; IV stored in IndexedDB via Web Crypto AES-GCM 256-bit encryption.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCipherBtn">Close</button>
+      </div>
+      <pre class="code-box" id="cipherPreview"></pre>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="dbToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="db.js"></script>
+  <script src="database.js"></script>
+</body>
+</html>

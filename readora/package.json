@@ -1,0 +1,13 @@
+{
+  "name": "readora-app",
+  "version": "1.0.0",
+  "description": "Readora interactive reading comprehension studio with secure SQLite + Encrypted IndexedDB persistence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:db": "node test-db.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

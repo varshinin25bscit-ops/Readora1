@@ -11,6 +11,9 @@ function loadUsers() {
 
 function saveUsers(users) {
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveUsers(users).catch(() => {});
+  }
 }
 
 function getSessionEmail() {

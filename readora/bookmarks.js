@@ -10,6 +10,9 @@ function loadSaved() {
 
 function saveSaved(ids) {
   localStorage.setItem(SAVED_CARDS_KEY, JSON.stringify(ids));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveBookmarks(ids).catch(() => {});
+  }
 }
 
 function renderBookmarks() {

@@ -66,6 +66,9 @@ function loadNotes() {
 
 function saveNotes() {
   localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveNotes(notes).catch(() => {});
+  }
 }
 
 function escapeHtml(str) {

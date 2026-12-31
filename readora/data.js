@@ -633,6 +633,9 @@ function saveManagedStories(list) {
     if (typeof localStorage !== "undefined") {
       localStorage.setItem(ADMIN_STORIES_KEY, JSON.stringify(list));
     }
+    if (typeof ReadoraDB !== "undefined") {
+      ReadoraDB.saveReadingContent(list).catch(() => {});
+    }
   } catch {
     // Ignore storage write errors
   }

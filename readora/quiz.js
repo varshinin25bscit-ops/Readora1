@@ -20,7 +20,11 @@ function loadHistory() {
 function saveHistory(entry) {
   const hist = loadHistory();
   hist.unshift(entry);
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 15)));
+  const sliced = hist.slice(0, 25);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(sliced));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveQuizResponse(entry, sliced).catch(() => {});
+  }
 }
 
 const select = document.getElementById("quizStorySelect");
@@ -131,11 +135,14 @@ function showSummary() {
   const xpEarned = score * 20;
 
   saveHistory({
+    storyId: select.value,
     topic: select.value === "all" ? "Mixed Quiz" : (STORIES.find((s) => s.id === select.value)?.title || "Quiz"),
     score,
     total,
     pct,
-    date: new Date().toLocaleDateString()
+    answers: answersLog,
+    date: new Date().toLocaleDateString(),
+    createdAt: new Date().toISOString()
   });
 
   const hist = loadHistory();

@@ -40,6 +40,9 @@ function loadState() {
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveLearningHistory(state).catch(() => {});
+  }
 }
 
 function showToast(msg) {
@@ -261,6 +264,9 @@ function loadNotesStore() {
 
 function saveNotesStore(arr) {
   localStorage.setItem(NOTES_KEY, JSON.stringify(arr));
+  if (typeof ReadoraDB !== "undefined") {
+    ReadoraDB.saveNotes(arr).catch(() => {});
+  }
 }
 
 function resetReaderNoteForm() {
