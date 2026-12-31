@@ -48,12 +48,17 @@ function getFilteredStories() {
   return STORIES.filter((s) => {
     const matchCat = activeCategory === "All" || s.category === activeCategory;
     const matchDiff = activeDifficulty === "All" || s.difficulty === activeDifficulty;
+    const vocabKeys = Object.keys(s.vocab || {}).join(" ").toLowerCase();
+    const passageText = (s.paragraphs || []).join(" ").toLowerCase();
     const matchQ =
       !q ||
       s.title.toLowerCase().includes(q) ||
       s.category.toLowerCase().includes(q) ||
+      s.difficulty.toLowerCase().includes(q) ||
       s.subtitle.toLowerCase().includes(q) ||
-      s.summary.toLowerCase().includes(q);
+      s.summary.toLowerCase().includes(q) ||
+      vocabKeys.includes(q) ||
+      passageText.includes(q);
     return matchCat && matchDiff && matchQ;
   });
 }
