@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Interactive Reading & Comprehension</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">R</div>
+        <div>
+          <h1 class="brand-name">Readora</h1>
+          <p class="brand-tagline">Read smarter daily</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="library" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span>Library</span>
+        </button>
+        <button class="nav-item" data-view="vocabulary">
+          <span class="nav-icon" aria-hidden="true">🗂️</span>
+          <span>Vocabulary</span>
+          <span class="nav-badge" id="vocabCountBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon" aria-hidden="true">📈</span>
+          <span>Progress</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-goal">
+        <div class="goal-header">
+          <span>Daily Goal</span>
+          <strong id="sidebarGoalText">0 / 2</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarGoalFill" style="width: 0%"></div>
+        </div>
+        <p class="goal-sub" id="sidebarGoalSub">Complete 2 readings today</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="streak-pill">
+          <span aria-hidden="true">🔥</span>
+          <span id="sidebarStreak">5 day streak</span>
+        </div>
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button class="theme-btn active" data-set-theme="light" title="Light theme">☀️</button>
+          <button class="theme-btn" data-set-theme="sepia" title="Sepia theme">📜</button>
+          <button class="theme-btn" data-set-theme="dark" title="Dark theme">🌙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="mainContent">
+      <!-- Top Mobile Bar -->
+      <header class="mobile-header">
+        <div class="brand compact">
+          <div class="brand-logo" aria-hidden="true">R</div>
+          <span class="brand-name">Readora</span>
+        </div>
+        <div class="mobile-header-actions">
+          <span class="mobile-streak" id="mobileStreak">🔥 5</span>
+          <button class="icon-btn" id="mobileThemeToggle" title="Switch theme" aria-label="Switch theme">☀️</button>
+        </div>
+      </header>
+
+      <!-- LIBRARY VIEW -->
+      <section class="view active" id="view-library" aria-label="Reading Library">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="hero-eyebrow">Interactive Reading Studio</span>
+            <h2>Sharpen your mind, one story at a time.</h2>
+            <p>
+              Explore curated passages, tap highlighted words to build vocabulary, and test your
+              comprehension with instant feedback.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="continueReadingBtn">Start Featured Story</button>
+              <button class="btn btn-ghost" id="jumpToVocabBtn">Practice Flashcards</button>
+            </div>
+          </div>
+          <div class="hero-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Stories Read</span>
+              <strong class="stat-value" id="statCompleted">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Avg. Score</span>
+              <strong class="stat-value" id="statAvgScore">0%</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total XP</span>
+              <strong class="stat-value" id="statXp">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Words Saved</span>
+              <strong class="stat-value" id="statWords">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search stories, topics, or authors..."
+              aria-label="Search stories"
+            />
+          </div>
+          <div class="filter-chips" id="categoryFilters" role="tablist" aria-label="Filter by category">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="story-grid" id="storyGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- READER VIEW -->
+      <section class="view" id="view-reader" aria-label="Interactive Reader">
+        <div class="reading-progress-bar">
+          <div class="reading-progress-fill" id="readingProgressFill"></div>
+        </div>
+
+        <div class="reader-topbar">
+          <button class="btn btn-ghost btn-sm" id="backToLibraryBtn">← Library</button>
+          <div class="reader-controls">
+            <span class="timer-pill" id="readerTimer" title="Reading time">⏱ 0:00</span>
+            <div class="font-controls" role="group" aria-label="Text size">
+              <button class="icon-btn" id="fontDecreaseBtn" title="Decrease font size">A-</button>
+              <button class="icon-btn" id="fontIncreaseBtn" title="Increase font size">A+</button>
+            </div>
+            <div class="theme-switcher compact" role="group" aria-label="Reader theme">
+              <button class="theme-btn" data-set-theme="light" title="Light">☀️</button>
+              <button class="theme-btn" data-set-theme="sepia" title="Sepia">📜</button>
+              <button class="theme-btn" data-set-theme="dark" title="Dark">🌙</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="reader-article">
+          <header class="reader-header">
+            <div class="reader-meta">
+              <span class="pill" id="readerCategory">Science</span>
+              <span class="pill pill-outline" id="readerDifficulty">Intermediate</span>
+              <span class="meta-dot">•</span>
+              <span id="readerMetaInfo">4 min read • 420 words</span>
+            </div>
+            <h1 id="readerTitle">Story Title</h1>
+            <p class="reader-subtitle" id="readerSubtitle"></p>
+            <div class="reader-tip">
+              💡 Tap any <span class="vocab-sample">highlighted word</span> for its definition, or click a paragraph to bookmark it.
+            </div>
+          </header>
+
+          <div class="reader-body" id="readerBody">
+            <!-- Populated by JS -->
+          </div>
+
+          <footer class="reader-footer">
+            <div class="reader-cta-card">
+              <div>
+                <h3>Finished reading?</h3>
+                <p>Check your understanding with a quick comprehension quiz and earn XP.</p>
+              </div>
+              <button class="btn btn-primary btn-lg" id="startQuizBtn">Take Comprehension Quiz →</button>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- QUIZ VIEW -->
+      <section class="view" id="view-quiz" aria-label="Comprehension Quiz">
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <button class="btn btn-ghost btn-sm" id="quizBackToReaderBtn">← Review Passage</button>
+            <span class="quiz-progress-label" id="quizProgressLabel">Question 1 of 4</span>
+          </div>
+          <div class="progress-track quiz-track">
+            <div class="progress-fill" id="quizProgressFill" style="width: 25%"></div>
+          </div>
+
+          <div class="quiz-card" id="quizCard">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="quiz-summary hidden" id="quizSummary">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VOCABULARY VIEW -->
+      <section class="view" id="view-vocabulary" aria-label="Vocabulary Deck">
+        <div class="section-header">
+          <div>
+            <h2>Vocabulary Deck</h2>
+            <p>Review words you saved while reading using interactive flashcards.</p>
+          </div>
+          <div class="vocab-tabs" role="tablist">
+            <button class="tab-btn active" data-vocab-tab="flashcards">Flashcards</button>
+            <button class="tab-btn" data-vocab-tab="list">Word List</button>
+          </div>
+        </div>
+
+        <div id="vocabFlashcardPanel" class="flashcard-stage">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="vocabListPanel" class="vocab-list hidden">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- PROGRESS VIEW -->
+      <section class="view" id="view-progress" aria-label="Reading Progress">
+        <div class="section-header">
+          <div>
+            <h2>Your Progress</h2>
+            <p>Track your reading habit, comprehension accuracy, and earned achievements.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="resetProgressBtn">Reset Demo Data</button>
+        </div>
+
+        <div class="progress-grid">
+          <div class="panel-card">
+            <h3>Weekly Activity</h3>
+            <p class="panel-sub">Passages completed over the last 7 days</p>
+            <div class="bar-chart" id="weeklyChart">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Comprehension by Category</h3>
+            <p class="panel-sub">Average quiz score per topic</p>
+            <div class="category-bars" id="categoryBreakdown">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 1.5rem;">
+          <h3>Achievements</h3>
+          <p class="panel-sub">Unlock badges as you read and master new words</p>
+          <div class="badges-grid" id="badgesGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-item active" data-view="library">
+        <span aria-hidden="true">📚</span>
+        <span>Library</span>
+      </button>
+      <button class="bottom-nav-item" data-view="vocabulary">
+        <span aria-hidden="true">🗂️</span>
+        <span>Words</span>
+      </button>
+      <button class="bottom-nav-item" data-view="progress">
+        <span aria-hidden="true">📈</span>
+        <span>Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Vocabulary Popover -->
+  <div class="vocab-popover hidden" id="vocabPopover" role="dialog" aria-label="Word definition">
+    <div class="popover-header">
+      <div>
+        <strong id="popoverWord">Word</strong>
+        <span class="popover-pos" id="popoverPos">noun</span>
+      </div>
+      <button class="icon-btn" id="closePopoverBtn" aria-label="Close definition">✕</button>
+    </div>
+    <p class="popover-def" id="popoverDef"></p>
+    <p class="popover-ex" id="popoverEx"></p>
+    <button class="btn btn-primary btn-sm full-width" id="saveWordBtn">+ Save to Vocabulary</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
