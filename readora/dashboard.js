@@ -133,6 +133,34 @@ function renderDashboard() {
       </div>
     </div>`;
   }).join("");
+
+  /* Personalized Recommendations */
+  if (typeof ReadoraRecommender !== "undefined") {
+    const { profile, items } = ReadoraRecommender.getRecommendations(3);
+    const noteEl = document.getElementById("recProfileNote");
+    if (noteEl) {
+      noteEl.textContent = `Based on your ${profile.avgScore}% quiz average, ${profile.recommendedLevel} readiness, and ${
+        profile.prefs.topics.join(", ") || "all"
+      } interests.`;
+    }
+    const recEl = document.getElementById("dashRecGrid");
+    if (recEl) {
+      recEl.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `<a href="index.html?story=${item.story.id}" class="vocab-mini-card" style="display:flex;flex-direction:column;gap:0.3rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;font-weight:700;">
+                  <span style="color:var(--primary);">${item.story.emoji} ${item.story.category}</span>
+                  <span style="color:var(--success);">${item.matchPct}% Match</span>
+                </div>
+                <strong style="font-size:1.05rem;">${item.story.title}</strong>
+                <p>${item.reasons[0] || item.story.summary}</p>
+              </a>`
+            )
+            .join("")
+        : `<p style="color:var(--text-muted);font-size:0.88rem;">Open Recommendations to restore or select interests.</p>`;
+    }
+  }
 }
 
 renderDashboard();

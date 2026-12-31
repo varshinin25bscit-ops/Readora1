@@ -728,3 +728,11 @@ function bindEvents() {
 applyTheme(state.theme);
 bindEvents();
 renderLibrary();
+
+const initialStoryId =
+  typeof window !== "undefined" && window.location && window.location.search
+    ? new URLSearchParams(window.location.search).get("story")
+    : null;
+if (initialStoryId) {
+  openStory(initialStoryId);
+}

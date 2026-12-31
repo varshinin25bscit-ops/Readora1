@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Personalized Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="recommendations.css" />
+</head>
+<body>
+  <header class="rec-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="rec-nav" aria-label="Primary navigation">
+      <a href="recommendations.html" class="active">For You</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="challenges.html">Daily Challenges</a>
+      <a href="library.html">Library</a>
+      <a href="vocabulary.html">Vocabulary</a>
+    </nav>
+    <a href="index.html" class="btn btn-primary btn-sm">Open Reader →</a>
+  </header>
+
+  <main class="container rec-main">
+    <!-- Hero -->
+    <section class="rec-hero">
+      <div>
+        <span class="eyebrow">Smart Reading Engine</span>
+        <h1>Personalized Reading Recommendations</h1>
+        <p>
+          Curated passage suggestions tailored to your favorite topics, completed reading history,
+          saved vocabulary, and quiz accuracy.
+        </p>
+      </div>
+      <div class="hero-signals">
+        <div class="signal-box">
+          <span class="signal-label">Target Level</span>
+          <strong class="signal-val" id="sigLevel">Intermediate</strong>
+        </div>
+        <div class="signal-box">
+          <span class="signal-label">Quiz Accuracy</span>
+          <strong class="signal-val" id="sigAccuracy">0%</strong>
+        </div>
+        <div class="signal-box">
+          <span class="signal-label">Selected Topics</span>
+          <strong class="signal-val" id="sigTopics">2</strong>
+        </div>
+        <div class="signal-box">
+          <span class="signal-label">Unread Matches</span>
+          <strong class="signal-val" id="sigUnread">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interest & Focus Controls -->
+    <section class="prefs-panel" aria-label="Personalization preferences">
+      <div class="prefs-block">
+        <div class="prefs-head">
+          <h2>1. Your Reading Interests</h2>
+          <span class="muted">Tap topics to customize your recommendations</span>
+        </div>
+        <div class="topic-chips" id="topicChips"></div>
+      </div>
+
+      <div class="prefs-block">
+        <div class="prefs-head">
+          <h2>2. Learning Focus</h2>
+          <button type="button" class="link-btn" id="resetDismissedBtn">Reset Skipped Cards</button>
+        </div>
+        <div class="focus-modes" id="focusModes" role="group" aria-label="Learning focus mode">
+          <button type="button" class="mode-pill active" data-focus="balanced">⚖️ Balanced Mix</button>
+          <button type="button" class="mode-pill" data-focus="challenge">🚀 Stretch &amp; Level Up</button>
+          <button type="button" class="mode-pill" data-focus="review">🔁 Review &amp; Strengthen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Recommendation Spotlight -->
+    <section id="spotlightWrap" aria-live="polite"></section>
+
+    <!-- Full Ranked Recommendations Grid -->
+    <section aria-live="polite">
+      <div class="section-head">
+        <h2>Recommended Next Reads</h2>
+        <span class="muted" id="recCountLabel">0 cards ranked for you</span>
+      </div>
+      <div class="rec-grid" id="recGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="recToast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="recommender.js"></script>
+  <script src="recommendations.js"></script>
+</body>
+</html>

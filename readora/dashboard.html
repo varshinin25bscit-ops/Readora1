@@ -20,6 +20,7 @@
     </a>
     <nav class="dash-nav" aria-label="Dashboard navigation">
       <a href="index.html">Library</a>
+      <a href="recommendations.html">For You</a>
       <a href="challenges.html">Daily Challenges</a>
       <a href="vocabulary.html">Vocabulary</a>
       <a href="dashboard.html" class="active">Dashboard</a>
@@ -93,6 +94,18 @@
       </div>
     </section>
 
+    <!-- Personalized Recommendations -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Recommended Reading Cards For You</h2>
+          <p style="font-size:0.82rem;color:var(--text-muted);" id="recProfileNote"></p>
+        </div>
+        <a href="recommendations.html" class="panel-link">Customize Interests →</a>
+      </div>
+      <div class="cards-grid" id="dashRecGrid"></div>
+    </section>
+
     <!-- Saved Cards & Recent Achievements -->
     <section class="dash-grid">
       <div class="panel">
@@ -117,6 +130,7 @@
   </main>
 
   <script src="data.js"></script>
+  <script src="recommender.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>
