@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Learning Levels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="levels.css" />
+</head>
+<body>
+  <header class="lvl-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="lvl-nav" aria-label="Levels navigation">
+      <a href="levels.html" class="active">Levels</a>
+      <a href="cards.html">Cards</a>
+      <a href="library.html">Library</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <a href="index.html" class="btn btn-primary btn-sm">Open Reader →</a>
+  </header>
+
+  <main class="container lvl-main">
+    <section class="lvl-hero">
+      <span class="eyebrow">Structured Learning Path</span>
+      <h1>Choose your reading comprehension level.</h1>
+      <p>
+        Progress from foundational recall in Beginner, to inference and analysis in Intermediate,
+        and critical reasoning in Advanced.
+      </p>
+    </section>
+
+    <div class="level-tabs" role="tablist" aria-label="Select difficulty level">
+      <button type="button" class="lvl-tab active" data-level="Beginner">🌱 Beginner</button>
+      <button type="button" class="lvl-tab" data-level="Intermediate">🚀 Intermediate</button>
+      <button type="button" class="lvl-tab" data-level="Advanced">🎓 Advanced</button>
+    </div>
+
+    <section class="level-panel" id="levelPanel" aria-live="polite"></section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="levels.js"></script>
+</body>
+</html>
