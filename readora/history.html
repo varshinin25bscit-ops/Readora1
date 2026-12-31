@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Readora — Learning History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <a href="landing.html" class="brand">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">Readora</span>
+    </a>
+    <nav class="dash-nav" aria-label="History navigation">
+      <a href="history.html" class="active">History</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="bookmarks.html">Bookmarks</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="library.html">Library</a>
+    </nav>
+    <button type="button" class="btn btn-primary btn-sm" id="clearHistoryBtn">Clear Quiz Log</button>
+  </header>
+
+  <main class="container dash-main">
+    <section class="welcome-banner">
+      <div>
+        <span class="eyebrow">Learning History</span>
+        <h1>Review every step of your reading journey.</h1>
+        <p>Track completed reading cards, past quiz scores, saved bookmarks, and learning milestones.</p>
+      </div>
+      <div class="goal-widget">
+        <div class="goal-ring" id="histRing">
+          <span id="histCount">0</span>
+        </div>
+        <div>
+          <strong>Total Sessions</strong>
+          <span class="muted">Recorded on device</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dash-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Completed Reading Cards</h2>
+          <span class="badge" id="compBadge">0 completed</span>
+        </div>
+        <ul class="activity-list" id="completedList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Quiz Score History</h2>
+          <span class="badge" id="quizHistBadge">0 attempts</span>
+        </div>
+        <ul class="activity-list" id="quizHistoryList"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Saved Learning Decisions (Bookmarks)</h2>
+        <a href="bookmarks.html" class="panel-link">Manage Bookmarks →</a>
+      </div>
+      <div class="cards-grid" id="savedDecisionsGrid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
